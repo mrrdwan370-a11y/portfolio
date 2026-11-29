@@ -6,6 +6,9 @@
   html {
     scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%;
+    /* the page is taller than the viewport from the first paint, so reserving
+       the gutter keeps the 15px scrollbar from shifting the layout on load */
+    scrollbar-gutter: stable;
   }
 
   body {

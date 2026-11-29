@@ -46,6 +46,31 @@ Node 18+ is required.
 Replace `public/img/omar.jpg` with another 4:5 portrait (about 880×1100 px
 works well). No code change needed.
 
+## Explainer videos
+
+Eighteen short screen-recorded explainers sit behind the skills grid and the
+project cards. They are the heaviest thing on the site (about 33 MB in total),
+so none of them is fetched until the visitor asks for it.
+
+- `public/videos/<id>.mp4` (1280x720, H.264 + AAC) with a matching
+  `public/videos/<id>.jpg` poster (960x540). The `<id>` is the key the skill or
+  project refers to (`python`, `deepguard`, `careerpilot`, ...).
+- `npm run videos` (also run automatically before `dev` and `build`) scans that
+  folder and writes `src/data/videos.json`. Only ids with both an `.mp4` and a
+  `.jpg` are listed, so a skill or project whose files are missing simply keeps
+  its plain chip: no player is rendered and nothing 404s.
+- `src/components/VideoPlayer.jsx` shows the poster first. There is no
+  `<video>` element in the page and no `preload` request until the poster is
+  clicked; then the file is fetched, `play()` is called, and the frame stays a
+  fixed 16:9 box so nothing on the page moves. Escape closes it and puts focus
+  back on the poster, and the poster is a real button so it works by keyboard.
+- Every clip is narrated in English, so the Arabic page says so under the
+  player instead of pretending otherwise.
+
+To add or replace a clip, drop the pair in `public/videos/` and rebuild. To
+remove one, delete both files and rebuild; the site falls back to the plain
+chip automatically.
+
 ## Deploying
 
 The site is a static build and is hosted on GitHub Pages at
@@ -71,9 +96,10 @@ Any static host works too (Vercel, Netlify, Cloudflare Pages); only the
 
 ```
 src/
-  components/       Navbar, Hero, About, Skills, Projects, Education, Contact, Footer, UI primitives
-  data/             profile.js, projects.js, skills.js (all content lives here)
+  components/       Navbar, Hero, About, Skills, Projects, Education, Contact, Footer, VideoPlayer, UI primitives
+  data/             profile.js, projects.js, skills.js, videos.js (all content lives here)
   i18n/             translations.js (every string in both languages) + LanguageContext
   styles/           Tailwind layers and design tokens
 public/img/         portrait, project screenshots, Open Graph image
+public/videos/      18 explainer clips + poster frames (generated videos.json)
 ```

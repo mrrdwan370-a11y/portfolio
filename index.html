@@ -3,6 +3,24 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      // Set language + direction before first paint so the page never flips
+      // from RTL to LTR (or back) after React mounts.
+      (function () {
+        var lang = 'ar'
+        try {
+          var fromUrl = new URLSearchParams(window.location.search).get('lang')
+          if (fromUrl === 'en' || fromUrl === 'ar') {
+            lang = fromUrl
+          } else {
+            var stored = window.localStorage.getItem('omar-portfolio-lang')
+            if (stored === 'en' || stored === 'ar') lang = stored
+          }
+        } catch (e) {}
+        document.documentElement.lang = lang
+        document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr'
+      })()
+    </script>
     <title>عمر رضوان — مهندس ذكاء اصطناعي ومطور باك-إند بايثون</title>
     <meta
       name="description"
