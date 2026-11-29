@@ -1,7 +1,48 @@
 import { asset } from './profile'
 
-// Three projects that are deployed and running right now, with their real links.
+// Projects that are deployed and running right now, with their real links.
 export const featuredProjects = [
+  {
+    id: 'edudub',
+    title: 'EduDub AI',
+    tagline: {
+      en: 'AI video dubbing & learning ecosystem',
+      ar: 'منظومة تعلّم ودبلجة فيديو بالذكاء الاصطناعي',
+    },
+    description: {
+      en: 'An AI learning ecosystem built around live video dubbing: an English lecture goes in and comes out as an Arabic-dubbed MP4 through a real pipeline (Whisper transcription, LLM translation, Arabic TTS, FFmpeg muxing) running on a dedicated media service behind a Cloudflare Worker proxy. It also turns audio lessons into explainer videos, summarizes lectures, generates quizzes and exams, and coaches study with a personal AI plan. Bilingual Arabic/English with full RTL. Payments are simulated; the dubbing voice falls back to gTTS when Edge TTS is unreachable from the media host.',
+      ar: 'منظومة تعلّم متكاملة حولها دبلجة فيديو حقيقية: المحاضرة الإنجليزية تدخل وتخرج فيديو مدبلجًا بالعربية عبر خط معالجة فعلي (تفريغ Whisper، ترجمة بنموذج لغوي، تحويل نص إلى كلام عربي، دمج FFmpeg) يعمل على خدمة وسائط مستقلة خلف وسيط Cloudflare Worker. وتحوّل أيضًا الدروس الصوتية إلى فيديوهات تعليمية، وتلخّص المحاضرات، وتولّد الاختبارات، وتدرّب المذاكرة بخطة شخصية. عربية وإنجليزية بالكامل مع دعم RTL. المدفوعات محاكاة، وصوت الدبلجة يرجع إلى gTTS عند تعذّر Edge TTS من مضيف الوسائط.',
+    },
+    stack: ['Django', 'DRF', 'Whisper', 'FFmpeg', 'Railway', 'Cloudflare Workers'],
+    image: asset('img/project-edudub-dubbing.webp'),
+    imageAlt: {
+      en: 'EduDub AI dubbing project page with the original video, the dubbed Arabic result and an editable transcript',
+      ar: 'صفحة مشروع دبلجة في EduDub AI تعرض الفيديو الأصلي والنتيجة المدبلجة بالعربية ونصًا قابلًا للتعديل',
+    },
+    shots: [
+      {
+        src: asset('img/project-edudub-dubbing.webp'),
+        alt: {
+          en: 'EduDub AI dubbing project page with the original video, the dubbed Arabic result and an editable transcript',
+          ar: 'صفحة مشروع دبلجة في EduDub AI تعرض الفيديو الأصلي والنتيجة المدبلجة بالعربية ونصًا قابلًا للتعديل',
+        },
+        label: { en: 'Live dubbing result', ar: 'نتيجة دبلجة حقيقية' },
+      },
+      {
+        src: asset('img/project-edudub-landing.webp'),
+        alt: {
+          en: 'EduDub AI landing page with the AI video dubbing feature card',
+          ar: 'الصفحة الرئيسية لـ EduDub AI مع بطاقة دبلجة الفيديو بالذكاء الاصطناعي',
+        },
+        label: { en: 'Landing page', ar: 'الصفحة الرئيسية' },
+      },
+    ],
+    links: {
+      live: 'https://edudubai.pythonanywhere.com',
+      code: 'https://github.com/mrrdwan370-a11y/edudub-ai',
+    },
+    accent: 'from-violet-500/40 via-indigo-500/25 to-cyan-400/25',
+  },
   {
     id: 'deepguard',
     video: 'deepguard',
