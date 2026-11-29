@@ -111,7 +111,66 @@ export const featuredProjects = [
     },
     accent: 'from-indigo-500/40 via-sky-500/25 to-emerald-400/20',
   },
+  {
+    id: 'smartstudy',
+    title: 'Smart Study AI',
+    tagline: {
+      en: 'AI-powered personalized learning platform',
+      ar: 'منصة تعلّم شخصية بالذكاء الاصطناعي',
+    },
+    description: {
+      en: 'An adaptive learning platform where an AI tutor explains in Arabic or English across six explanation modes, while diagnostic tests and a mastery engine track each topic. It adds a personalized study planner, AI quiz and exam generation, a learning library with retrieval over your uploads, spaced-repetition revision, and dashboards for students, teachers, parents, institutions and admins. Bilingual Arabic/English with full RTL. The hosted demo runs on SQLite with sample data and synchronous background tasks; Google sign-in, email delivery and payments are inactive without credentials, and AI answers use free LLM models with a labelled offline fallback.',
+      ar: 'منصة تعلّم تكيفية يشرح فيها المدرّس الذكي بالعربية أو الإنجليزية عبر ستة أنماط شرح، مع اختبارات تشخيصية ومحرّك إتقان يتتبّع كل موضوع. وتضيف خطط مذاكرة شخصية، توليد اختبارات وأسئلة امتحانات بالذكاء الاصطناعي، مكتبة تعلّم تسترجع من ملفاتك المرفوعة، مراجعة بالتكرار المتباعد، ولوحات متابعة للطلاب والمعلّمين وأولياء الأمور والمؤسسات والإدارة. عربية وإنجليزية بالكامل مع دعم RTL. النسخة التجريبية المستضافة تعمل على SQLite ببيانات تجريبية ومهام خلفية متزامنة؛ تسجيل الدخول بجوجل والبريد والمدفوعات معطّلة بدون بيانات اعتماد، والردود الذكية تستخدم نماذج لغوية مجانية مع بديل محلي موسوم بوضوح.',
+    },
+    stack: ['Django', 'DRF', 'Adaptive mastery', 'RAG', 'i18n'],
+    image: asset('img/project-smartstudy-tutor.webp'),
+    imageAlt: {
+      en: 'Smart Study AI tutor answering a linear equation question in English with a step-by-step table and explanation modes',
+      ar: 'المدرّس الذكي في Smart Study AI يشرح حل معادلة خطية بالإنجليزية مع جدول خطوات وأنماط شرح',
+    },
+    shots: [
+      {
+        src: asset('img/project-smartstudy-tutor.webp'),
+        alt: {
+          en: 'Smart Study AI tutor answering a linear equation question in English with a step-by-step table and explanation modes',
+          ar: 'المدرّس الذكي في Smart Study AI يشرح حل معادلة خطية بالإنجليزية مع جدول خطوات وأنماط شرح',
+        },
+        label: { en: 'AI tutor', ar: 'المدرّس الذكي' },
+      },
+      {
+        src: asset('img/project-smartstudy-dashboard.webp'),
+        alt: {
+          en: 'Smart Study AI student dashboard with learning score, streak, study time, quiz scores and weekly progress',
+          ar: 'لوحة الطالب في Smart Study AI تعرض درجة التعلّم والاستمرارية ووقت الدراسة ونتائج الاختبارات والتقدم الأسبوعي',
+        },
+        label: { en: 'Student dashboard', ar: 'لوحة الطالب' },
+      },
+      {
+        src: asset('img/project-smartstudy-landing.webp'),
+        alt: {
+          en: 'Smart Study AI Arabic landing page with the mastery profile card and right-to-left layout',
+          ar: 'الصفحة الرئيسية العربية لـ Smart Study AI مع بطاقة ملف الإتقان وتخطيط من اليمين إلى اليسار',
+        },
+        label: { en: 'Landing page (Arabic)', ar: 'الصفحة الرئيسية (عربي)' },
+      },
+      {
+        src: asset('img/project-smartstudy-teacher.webp'),
+        alt: {
+          en: 'Smart Study AI teacher class view listing students with scores, levels and activity',
+          ar: 'عرض صف المعلّم في Smart Study AI مع قائمة الطلاب ودرجاتهم ومستوياتهم ونشاطهم',
+        },
+        label: { en: 'Teacher class view', ar: 'عرض صف المعلّم' },
+      },
+    ],
+    badge: { en: 'Hosted demo', ar: 'نسخة تجريبية مستضافة' },
+    links: {
+      live: 'https://smartstudyai.pythonanywhere.com',
+      code: 'https://github.com/mrrdwan370-a11y/smartstudy-ai',
+    },
+    accent: 'from-teal-500/40 via-cyan-500/25 to-violet-400/20',
+  },
 ]
+
 
 
 // Ideas from his own plan. No public code or demo exists, so no links are rendered.

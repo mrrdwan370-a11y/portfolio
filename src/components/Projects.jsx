@@ -25,9 +25,13 @@ export default function Projects() {
       title={t.projects.title}
       subtitle={t.projects.subtitle}
     >
-      <div className="grid gap-6 sm:grid-cols-2">
+      <div className="flex flex-wrap items-stretch justify-center gap-6">
         {featuredProjects.map((project, index) => (
-          <Reveal key={project.id} delay={index * 0.06} className="h-full">
+          <Reveal
+            key={project.id}
+            delay={index * 0.06}
+            className="w-full sm:w-[calc(50%-0.75rem)] lg:w-[calc(33.333%-1rem)]"
+          >
             <article className="group flex h-full flex-col overflow-hidden rounded-3xl border border-white/[0.08] bg-ink-900/60 backdrop-blur-sm transition duration-500 hover:-translate-y-1 hover:border-violet-400/25 hover:shadow-glow">
               <div className="relative overflow-hidden">
                 <div aria-hidden="true" className={`absolute inset-0 bg-gradient-to-tr ${project.accent}`} />

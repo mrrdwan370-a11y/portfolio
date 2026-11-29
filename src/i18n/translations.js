@@ -82,7 +82,7 @@ export const translations = {
       eyebrow: 'Projects',
       title: 'Live products, not mockups',
       subtitle:
-        'Four deployed applications with real links, plus concepts I am working towards.',
+        'Five deployed applications with real links, plus concepts I am working towards.',
       live: 'Live demo',
       code: 'Source code',
       models: 'Models',
@@ -235,7 +235,7 @@ export const translations = {
     projects: {
       eyebrow: 'المشاريع',
       title: 'منتجات حية، لا مجسمات',
-      subtitle: 'أربعة تطبيقات منشورة بروابط حقيقية، إضافة إلى أفكار أعمل على الوصول إليها.',
+      subtitle: 'خمسة تطبيقات منشورة بروابط حقيقية، إضافة إلى أفكار أعمل على الوصول إليها.',
       live: 'عرض حي',
       code: 'الكود المصدري',
       models: 'النماذج',
