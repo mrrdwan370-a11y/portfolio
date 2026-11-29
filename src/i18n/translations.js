@@ -107,6 +107,8 @@ export const translations = {
       certEmpty:
         'This section is ready and deliberately empty. Certificates and training programs will be listed here as they are completed.',
       certNote: 'Nothing is listed that has not been earned.',
+      certView: 'View certificate',
+      certClose: 'Close certificate',
     },
     contact: {
       eyebrow: 'Contact',
@@ -255,6 +257,8 @@ export const translations = {
       certTitle: 'الشهادات والتدريب',
       certEmpty: 'هذا القسم جاهز وفارغ عن قصد. ستُضاف الشهادات والبرامج التدريبية هنا عند إتمامها.',
       certNote: 'لا شيء مُدرج قبل الحصول عليه.',
+      certView: 'عرض الشهادة',
+      certClose: 'إغلاق الشهادة',
     },
     contact: {
       eyebrow: 'تواصل',
