@@ -138,6 +138,7 @@ export const translations = {
     videos: {
       play: 'Play video',
       close: 'Close video',
+      openDirect: 'Playback did not start here. Open the video in a new tab.',
       note: 'English narration with English subtitles.',
       label: 'Explainer video',
     },
@@ -282,6 +283,7 @@ export const translations = {
     videos: {
       play: 'تشغيل الفيديو',
       close: 'إغلاق الفيديو',
+      openDirect: 'لم يبدأ التشغيل هنا. افتح الفيديو في تبويب جديد.',
       note: 'الفيديو بصوت إنجليزي مع ترجمة إنجليزية.',
       label: 'فيديو توضيحي',
     },
