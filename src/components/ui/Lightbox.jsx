@@ -105,7 +105,7 @@ export default function Lightbox({ open, images, caption, closeLabel, onClose })
           {current.label && caption ? ' — ' : null}
           {caption}
           {count > 1 ? (
-            <span className="ms-2 tabular-nums text-slate-500">
+            <span dir="ltr" className="ms-2 inline-block tabular-nums text-slate-500">
               {index + 1} / {count}
             </span>
           ) : null}
