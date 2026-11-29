@@ -4,6 +4,7 @@ import { asset } from './profile'
 export const featuredProjects = [
   {
     id: 'deepguard',
+    video: 'deepguard',
     title: 'DEEPGUARD AI',
     tagline: {
       en: 'Deepfake & synthetic media detection',
@@ -28,6 +29,7 @@ export const featuredProjects = [
   },
   {
     id: 'edumind',
+    video: 'edumind',
     title: 'EduMind AI',
     tagline: { en: 'Adaptive AI learning platform', ar: 'منصة تعلم تكيفية بالذكاء الاصطناعي' },
     description: {
@@ -48,6 +50,7 @@ export const featuredProjects = [
   },
   {
     id: 'careerpilot',
+    video: 'careerpilot',
     title: 'CareerPilot AI',
     tagline: { en: 'AI career assistant', ar: 'مساعد مهني بالذكاء الاصطناعي' },
     description: {

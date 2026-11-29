@@ -3,7 +3,9 @@ import Section from './ui/Section'
 import Reveal from './ui/Reveal'
 import { iconMap } from './icons'
 import { conceptProjects, featuredProjects } from '../data/projects'
+import { getVideo } from '../data/videos'
 import { useLang } from '../i18n/LanguageContext'
+import VideoPlayer from './VideoPlayer'
 
 export default function Projects() {
   const { lang, t } = useLang()
@@ -52,6 +54,14 @@ export default function Projects() {
                     </li>
                   ))}
                 </ul>
+
+                {project.video ? (
+                  <VideoPlayer
+                    className="mt-4"
+                    video={getVideo(project.video)}
+                    title={project.title}
+                  />
+                ) : null}
 
                 <div className="mt-auto flex flex-wrap items-center gap-2 pt-6">
                   <a

@@ -135,6 +135,12 @@ export const translations = {
       errShort: 'Please write at least 10 characters.',
       direct: 'Or write directly to',
     },
+    videos: {
+      play: 'Play video',
+      close: 'Close video',
+      note: 'English narration with English subtitles.',
+      label: 'Explainer video',
+    },
     footer: {
       tagline: 'AI Engineer & Python Backend Developer',
       rights: 'All rights reserved.',
@@ -272,6 +278,12 @@ export const translations = {
       errEmail: 'أدخل بريدًا إلكترونيًا صحيحًا.',
       errShort: 'اكتب 10 أحرف على الأقل.',
       direct: 'أو راسلني مباشرة على',
+    },
+    videos: {
+      play: 'تشغيل الفيديو',
+      close: 'إغلاق الفيديو',
+      note: 'الفيديو بصوت إنجليزي مع ترجمة إنجليزية.',
+      label: 'فيديو توضيحي',
     },
     footer: {
       tagline: 'مهندس ذكاء اصطناعي ومطور باك-إند بايثون',

@@ -1,0 +1,74 @@
+{
+  "ai-powered-applications": {
+    "src": "videos/ai-powered-applications.mp4",
+    "poster": "videos/ai-powered-applications.jpg"
+  },
+  "artificial-intelligence": {
+    "src": "videos/artificial-intelligence.mp4",
+    "poster": "videos/artificial-intelligence.jpg"
+  },
+  "bootstrap": {
+    "src": "videos/bootstrap.mp4",
+    "poster": "videos/bootstrap.jpg"
+  },
+  "careerpilot": {
+    "src": "videos/careerpilot.mp4",
+    "poster": "videos/careerpilot.jpg"
+  },
+  "css3": {
+    "src": "videos/css3.mp4",
+    "poster": "videos/css3.jpg"
+  },
+  "deepguard": {
+    "src": "videos/deepguard.mp4",
+    "poster": "videos/deepguard.jpg"
+  },
+  "django": {
+    "src": "videos/django.mp4",
+    "poster": "videos/django.jpg"
+  },
+  "edumind": {
+    "src": "videos/edumind.mp4",
+    "poster": "videos/edumind.jpg"
+  },
+  "generative-ai": {
+    "src": "videos/generative-ai.mp4",
+    "poster": "videos/generative-ai.jpg"
+  },
+  "git": {
+    "src": "videos/git.mp4",
+    "poster": "videos/git.jpg"
+  },
+  "github": {
+    "src": "videos/github.mp4",
+    "poster": "videos/github.jpg"
+  },
+  "html5": {
+    "src": "videos/html5.mp4",
+    "poster": "videos/html5.jpg"
+  },
+  "javascript": {
+    "src": "videos/javascript.mp4",
+    "poster": "videos/javascript.jpg"
+  },
+  "postgresql": {
+    "src": "videos/postgresql.mp4",
+    "poster": "videos/postgresql.jpg"
+  },
+  "python": {
+    "src": "videos/python.mp4",
+    "poster": "videos/python.jpg"
+  },
+  "responsive": {
+    "src": "videos/responsive.mp4",
+    "poster": "videos/responsive.jpg"
+  },
+  "rest-apis": {
+    "src": "videos/rest-apis.mp4",
+    "poster": "videos/rest-apis.jpg"
+  },
+  "sqlite": {
+    "src": "videos/sqlite.mp4",
+    "poster": "videos/sqlite.jpg"
+  }
+}
