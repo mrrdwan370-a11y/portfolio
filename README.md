@@ -30,16 +30,27 @@ Node 18+ is required.
   or demo, so the cards are marked "In progress" and carry no links.
 - **Certificates** section is ready but deliberately empty. Nothing is listed
   before it has been earned.
-- **CV button**: `profile.cvUrl` in `src/data/profile.js` is `null`, so the
-  button shows an honest "not uploaded yet" notice instead of a dead link.
+- **CV**: two real one-page PDFs, `public/cv/cv-en.pdf` and `public/cv/cv-ar.pdf`,
+  built from the same content. The download button in the hero serves the file
+  that matches the page language and names it `Omar-Radwan-CV-EN.pdf` /
+  `Omar-Radwan-CV-AR.pdf`. If a language ever has no file, the button falls
+  back to the "not uploaded yet" notice instead of a dead link.
 - **Contact form**: this is a static site with no email backend. Submitting
   validates the fields and opens the visitor's own mail app with the message
   filled in. Nothing is silently pretended to send.
 
-## Adding the CV
+## The CV
 
-1. Put the file in `public/cv/` (for example `public/cv/omar-radwan-cv.pdf`).
-2. In `src/data/profile.js` set `cvUrl: asset('cv/omar-radwan-cv.pdf')`.
+`public/cv/cv-en.pdf` and `public/cv/cv-ar.pdf` are the two one-page A4 CVs.
+They carry the same content: profile, three live projects with their real links,
+education, the six skill areas, and a languages line. The Arabic one is set
+right-to-left in IBM Plex Sans Arabic, the English one in Space Grotesk and
+Inter, and both use the site's purple-to-blue accent on a light page so they
+print cleanly. Text is selectable and every font is embedded in the file.
+
+To replace a CV, overwrite the matching PDF and rebuild. To add a third
+language, add its file to `public/cv/`, then extend `cvUrl` and `cvFileName` in
+`src/data/profile.js`.
 
 ## Changing the photo
 
@@ -100,6 +111,7 @@ src/
   data/             profile.js, projects.js, skills.js, videos.js (all content lives here)
   i18n/             translations.js (every string in both languages) + LanguageContext
   styles/           Tailwind layers and design tokens
+public/cv/          cv-en.pdf and cv-ar.pdf (one-page A4, one per language)
 public/img/         portrait, project screenshots, Open Graph image
 public/videos/      18 explainer clips + poster frames (generated videos.json)
 ```

@@ -25,9 +25,14 @@ export default function Hero() {
     return () => window.clearTimeout(timer)
   }, [cvNotice])
 
+  // cvUrl is keyed by language; fall back to the "not uploaded yet" notice only
+  // if a language has no file.
+  const cvUrl = typeof profile.cvUrl === 'string' ? profile.cvUrl : profile.cvUrl?.[lang]
+  const cvFileName = profile.cvFileName?.[lang] ?? 'Omar-Radwan-CV.pdf'
+
   const onCvClick = () => {
-    if (profile.cvUrl) {
-      window.open(profile.cvUrl, '_blank', 'noopener')
+    if (cvUrl) {
+      window.open(cvUrl, '_blank', 'noopener')
       return
     }
     setCvNotice(true)
@@ -96,10 +101,17 @@ export default function Hero() {
                 {t.hero.ctaProjects}
                 <ArrowRight className="h-4 w-4 rtl:rotate-180" aria-hidden="true" />
               </a>
-              <button type="button" onClick={onCvClick} className="btn-ghost">
-                <FileText className="h-4 w-4" aria-hidden="true" />
-                {t.hero.ctaCv}
-              </button>
+              {cvUrl ? (
+                <a href={cvUrl} download={cvFileName} className="btn-ghost">
+                  <FileText className="h-4 w-4" aria-hidden="true" />
+                  {t.hero.ctaCv}
+                </a>
+              ) : (
+                <button type="button" onClick={onCvClick} className="btn-ghost">
+                  <FileText className="h-4 w-4" aria-hidden="true" />
+                  {t.hero.ctaCv}
+                </button>
+              )}
               <a href="#contact" className="btn-quiet">
                 <Mail className="h-4 w-4" aria-hidden="true" />
                 {t.hero.ctaContact}
