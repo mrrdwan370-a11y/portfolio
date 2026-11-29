@@ -35,9 +35,10 @@ Node 18+ is required.
   that matches the page language and names it `Omar-Radwan-CV-EN.pdf` /
   `Omar-Radwan-CV-AR.pdf`. If a language ever has no file, the button falls
   back to the "not uploaded yet" notice instead of a dead link.
-- **Contact form**: this is a static site with no email backend. Submitting
-  validates the fields and opens the visitor's own mail app with the message
-  filled in. Nothing is silently pretended to send.
+- **Contact form**: it really sends. The form posts to Web3Forms, which delivers
+  the message to `mrrdwan370@gmail.com` with the visitor's address as reply-to,
+  and the page shows a real success or error state based on the response. See
+  "The contact form" below.
 
 ## The CV
 
@@ -82,6 +83,25 @@ To add or replace a clip, drop the pair in `public/videos/` and rebuild. To
 remove one, delete both files and rebuild; the site falls back to the plain
 chip automatically.
 
+## The contact form
+
+The form in the contact section posts JSON to `https://api.web3forms.com/submit`
+with the access key in `src/data/contact.js`. Web3Forms forwards the message to
+Omar's inbox (free tier: 250 submissions a month, no card) and sets the
+visitor's email as reply-to, so replying in Gmail answers the visitor directly.
+
+- The access key is a public key by design: it is meant to sit in client code and
+  can only deliver to the address the form was registered with. No private
+  secret lives in this repository.
+- Spam: a hidden `company-website` field is never filled by a person; when it has
+  a value the submit is dropped before any request is made. Web3Forms also runs
+  its own filtering.
+- States: the button disables and shows a spinner while sending, a green panel
+  confirms delivery, and a red panel with the email address appears if the
+  request fails. Nothing is faked.
+- To point the form somewhere else, create a form at web3forms.com with the new
+  address and swap `WEB3FORMS_ACCESS_KEY` in `src/data/contact.js`.
+
 ## Deploying
 
 The site is a static build and is hosted on GitHub Pages at
@@ -108,7 +128,7 @@ Any static host works too (Vercel, Netlify, Cloudflare Pages); only the
 ```
 src/
   components/       Navbar, Hero, About, Skills, Projects, Education, Contact, Footer, VideoPlayer, UI primitives
-  data/             profile.js, projects.js, skills.js, videos.js (all content lives here)
+  data/             profile.js, projects.js, skills.js, videos.js, contact.js (all content lives here)
   i18n/             translations.js (every string in both languages) + LanguageContext
   styles/           Tailwind layers and design tokens
 public/cv/          cv-en.pdf and cv-ar.pdf (one-page A4, one per language)

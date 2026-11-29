@@ -1,8 +1,9 @@
 import { useState } from 'react'
-import { ArrowUpRight, CheckCircle2, Github, Linkedin, Mail, Send } from 'lucide-react'
+import { AlertCircle, ArrowUpRight, CheckCircle2, Github, Linkedin, Mail, Loader2, Send } from 'lucide-react'
 import Section from './ui/Section'
 import Reveal from './ui/Reveal'
 import { profile } from '../data/profile'
+import { WEB3FORMS_ACCESS_KEY, WEB3FORMS_ENDPOINT } from '../data/contact'
 import { useLang } from '../i18n/LanguageContext'
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
@@ -11,7 +12,10 @@ export default function Contact() {
   const { t } = useLang()
   const [values, setValues] = useState({ name: '', email: '', message: '' })
   const [errors, setErrors] = useState({})
-  const [opened, setOpened] = useState(false)
+  // idle -> sending -> success | error
+  const [status, setStatus] = useState('idle')
+  // Hidden from people, filled only by bots.
+  const [honeypot, setHoneypot] = useState('')
 
   const channels = [
     {
@@ -51,10 +55,10 @@ export default function Contact() {
     const { name, value } = event.target
     setValues((current) => ({ ...current, [name]: value }))
     setErrors((current) => ({ ...current, [name]: undefined }))
-    setOpened(false)
+    if (status !== 'sending') setStatus('idle')
   }
 
-  const onSubmit = (event) => {
+  const onSubmit = async (event) => {
     event.preventDefault()
     const next = validate()
     setErrors(next)
@@ -63,12 +67,35 @@ export default function Contact() {
       if (first) first.focus()
       return
     }
-    // No email backend is connected to this static site, so the form hands the
-    // message to the visitor's own mail app instead of pretending to send it.
-    const subject = encodeURIComponent(`${t.contact.formTitle} — ${values.name.trim()}`)
-    const body = encodeURIComponent(`${values.message.trim()}\n\n—\n${values.name.trim()}\n${values.email.trim()}`)
-    window.location.href = `mailto:${profile.email}?subject=${subject}&body=${body}`
-    setOpened(true)
+    // A real person never fills the hidden field; drop bots without a request.
+    if (honeypot.trim() !== '') return
+
+    setStatus('sending')
+    try {
+      const response = await fetch(WEB3FORMS_ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          access_key: WEB3FORMS_ACCESS_KEY,
+          subject: `Portfolio message — ${values.name.trim()}`,
+          from_name: values.name.trim(),
+          name: values.name.trim(),
+          email: values.email.trim(),
+          replyto: values.email.trim(),
+          message: values.message.trim(),
+          botcheck: '',
+        }),
+      })
+      const data = await response.json().catch(() => ({}))
+      if (response.ok && data.success) {
+        setStatus('success')
+        setValues({ name: '', email: '', message: '' })
+      } else {
+        setStatus('error')
+      }
+    } catch {
+      setStatus('error')
+    }
   }
 
   const fieldClass = (field) =>
@@ -193,22 +220,65 @@ export default function Contact() {
               ) : null}
             </div>
 
-            <div className="mt-5 flex flex-wrap items-center gap-3">
-              <button type="submit" className="btn-primary">
-                <Send className="h-4 w-4 rtl:-scale-x-100" aria-hidden="true" />
-                {t.contact.send}
-              </button>
-              {opened ? (
-                <span role="status" className="inline-flex items-center gap-1.5 text-[11px] text-emerald-200">
-                  <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
-                  {t.contact.sending}
-                </span>
-              ) : null}
+            {/* Honeypot: hidden from people and screen readers, filled only by bots. */}
+            <div className="hidden" aria-hidden="true">
+              <label htmlFor="company-website">Company website</label>
+              <input
+                id="company-website"
+                name="company-website"
+                type="text"
+                tabIndex={-1}
+                autoComplete="off"
+                value={honeypot}
+                onChange={(event) => setHoneypot(event.target.value)}
+              />
             </div>
 
-            <p className="mt-4 rounded-xl border border-amber-300/15 bg-amber-300/[0.05] p-3 text-[11px] leading-relaxed text-amber-100/70">
-              {t.contact.formNote}
-            </p>
+            <div className="mt-5 flex flex-wrap items-center gap-3">
+              <button type="submit" className="btn-primary" disabled={status === 'sending'}>
+                {status === 'sending' ? (
+                  <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+                ) : (
+                  <Send className="h-4 w-4 rtl:-scale-x-100" aria-hidden="true" />
+                )}
+                {status === 'sending' ? t.contact.sending : t.contact.send}
+              </button>
+            </div>
+
+            {status === 'success' ? (
+              <div
+                role="status"
+                className="mt-4 rounded-xl border border-emerald-300/20 bg-emerald-300/[0.06] p-3.5 text-[12px] leading-relaxed text-emerald-100"
+              >
+                <p className="flex items-center gap-1.5 font-medium">
+                  <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
+                  {t.contact.successTitle}
+                </p>
+                <p className="mt-1 text-emerald-100/80">{t.contact.successBody}</p>
+              </div>
+            ) : null}
+
+            {status === 'error' ? (
+              <div
+                role="alert"
+                className="mt-4 rounded-xl border border-rose-300/25 bg-rose-300/[0.06] p-3.5 text-[12px] leading-relaxed text-rose-100"
+              >
+                <p className="flex items-center gap-1.5 font-medium">
+                  <AlertCircle className="h-3.5 w-3.5" aria-hidden="true" />
+                  {t.contact.errorTitle}
+                </p>
+                <p className="mt-1 text-rose-100/80">
+                  {t.contact.errorBody}{' '}
+                  <a
+                    href={`mailto:${profile.email}`}
+                    className="underline decoration-rose-200/40 underline-offset-4"
+                    dir="ltr"
+                  >
+                    {profile.email}
+                  </a>
+                </p>
+              </div>
+            ) : null}
           </form>
         </Reveal>
       </div>
