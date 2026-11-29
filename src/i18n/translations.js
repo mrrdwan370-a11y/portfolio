@@ -82,7 +82,7 @@ export const translations = {
       eyebrow: 'Projects',
       title: 'Live products, not mockups',
       subtitle:
-        'Three deployed applications with real links, plus concepts I am working towards.',
+        'Four deployed applications with real links, plus concepts I am working towards.',
       live: 'Live demo',
       code: 'Source code',
       models: 'Models',
@@ -94,6 +94,7 @@ export const translations = {
         'Ideas from my own plan. They have no public code or demo yet, so no links are shown.',
       conceptNote: 'No public repo or demo yet.',
       deployedNote: 'Deployed and running',
+      viewShots: 'View screenshots',
     },
     education: {
       eyebrow: 'Education',
@@ -234,7 +235,7 @@ export const translations = {
     projects: {
       eyebrow: 'المشاريع',
       title: 'منتجات حية، لا مجسمات',
-      subtitle: 'ثلاثة تطبيقات منشورة بروابط حقيقية، إضافة إلى أفكار أعمل على الوصول إليها.',
+      subtitle: 'أربعة تطبيقات منشورة بروابط حقيقية، إضافة إلى أفكار أعمل على الوصول إليها.',
       live: 'عرض حي',
       code: 'الكود المصدري',
       models: 'النماذج',
@@ -245,6 +246,7 @@ export const translations = {
       moreSubtitle: 'أفكار من خطتي الشخصية. لا يوجد لها كود أو عرض عام بعد، لذلك لا تُعرض روابط.',
       conceptNote: 'لا يوجد مستودع أو عرض عام بعد.',
       deployedNote: 'منشور ويعمل',
+      viewShots: 'عرض لقطات الشاشة',
     },
     education: {
       eyebrow: 'التعليم',

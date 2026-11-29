@@ -69,7 +69,50 @@ export const featuredProjects = [
     },
     accent: 'from-purple-500/40 via-fuchsia-500/20 to-blue-500/25',
   },
+  {
+    id: 'omnireply',
+    title: 'OmniReply AI',
+    tagline: {
+      en: 'Omnichannel customer communication platform',
+      ar: 'منصة موحّدة لتواصل الشركات مع عملائها',
+    },
+    description: {
+      en: 'A multi-tenant customer communication platform: unified inbox, AI reply suggestions and classification, CRM, sales pipeline, automations, a knowledge base with BM25 retrieval, team roles and billing. Bilingual Arabic/English with full RTL. The hosted demo runs on SQLite with sample data, channels show as not connected until credentials are added, and AI replies come from an offline rules engine unless an LLM key is configured.',
+      ar: 'منصة متعددة المستأجرين لتواصل الشركات مع عملائها: صندوق وارد موحّد، اقتراحات ردود وتصنيف بالذكاء الاصطناعي، إدارة علاقات العملاء، خط مبيعات، أتمتة، قاعدة معرفة باسترجاع BM25، أدوار للفريق، وفواتير. عربية وإنجليزية بالكامل مع دعم RTL. النسخة التجريبية المستضافة تعمل على SQLite ببيانات تجريبية، والقنوات تظهر غير متصلة حتى تُضاف بيانات الاعتماد، والردود الذكية تأتي من محرك قواعد محلي ما لم يُضبط مفتاح نموذج لغوي.',
+    },
+    stack: ['Django', 'Multi-tenant', 'BM25 RAG', 'i18n'],
+    image: asset('img/project-omnireply-dashboard.webp'),
+    imageAlt: {
+      en: 'OmniReply AI dashboard with conversation, satisfaction and conversion metrics, a messages chart and a channel breakdown',
+      ar: 'لوحة تحكم OmniReply AI تعرض مؤشرات المحادثات والرضا والتحويل، ومخطط الرسائل وتوزيع القنوات',
+    },
+    shots: [
+      {
+        src: asset('img/project-omnireply-dashboard.webp'),
+        alt: {
+          en: 'OmniReply AI dashboard with conversation, satisfaction and conversion metrics, a messages chart and a channel breakdown',
+          ar: 'لوحة تحكم OmniReply AI تعرض مؤشرات المحادثات والرضا والتحويل، ومخطط الرسائل وتوزيع القنوات',
+        },
+        label: { en: 'Dashboard', ar: 'لوحة التحكم' },
+      },
+      {
+        src: asset('img/project-omnireply-inbox.webp'),
+        alt: {
+          en: 'OmniReply AI unified inbox with conversation list, message thread and an AI insights panel',
+          ar: 'صندوق الوارد الموحّد في OmniReply AI مع قائمة المحادثات والمحادثة ولوحة رؤى الذكاء الاصطناعي',
+        },
+        label: { en: 'Unified inbox', ar: 'صندوق الوارد الموحّد' },
+      },
+    ],
+    badge: { en: 'Hosted demo', ar: 'نسخة تجريبية مستضافة' },
+    links: {
+      live: 'https://omnireplyai.pythonanywhere.com',
+      code: 'https://github.com/mrrdwan370-a11y/omnireply',
+    },
+    accent: 'from-indigo-500/40 via-sky-500/25 to-emerald-400/20',
+  },
 ]
+
 
 // Ideas from his own plan. No public code or demo exists, so no links are rendered.
 export const conceptProjects = [

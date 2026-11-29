@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { ArrowUpRight, Github } from 'lucide-react'
 import Section from './ui/Section'
 import Reveal from './ui/Reveal'
@@ -6,9 +7,16 @@ import { conceptProjects, featuredProjects } from '../data/projects'
 import { getVideo } from '../data/videos'
 import { useLang } from '../i18n/LanguageContext'
 import VideoPlayer from './VideoPlayer'
+import Lightbox from './ui/Lightbox'
 
 export default function Projects() {
   const { lang, t } = useLang()
+  const [openProject, setOpenProject] = useState(null)
+
+  const shotsFor = (project) =>
+    project.shots
+      ? project.shots.map((shot) => ({ src: shot.src, alt: shot.alt[lang], label: shot.label[lang] }))
+      : [{ src: project.image, alt: project.imageAlt[lang], label: null }]
 
   return (
     <Section
@@ -17,28 +25,44 @@ export default function Projects() {
       title={t.projects.title}
       subtitle={t.projects.subtitle}
     >
-      <div className="grid gap-6 lg:grid-cols-3">
+      <div className="grid gap-6 sm:grid-cols-2">
         {featuredProjects.map((project, index) => (
           <Reveal key={project.id} delay={index * 0.06} className="h-full">
             <article className="group flex h-full flex-col overflow-hidden rounded-3xl border border-white/[0.08] bg-ink-900/60 backdrop-blur-sm transition duration-500 hover:-translate-y-1 hover:border-violet-400/25 hover:shadow-glow">
               <div className="relative overflow-hidden">
                 <div aria-hidden="true" className={`absolute inset-0 bg-gradient-to-tr ${project.accent}`} />
-                <img
-                  src={project.image}
-                  alt={project.imageAlt[lang]}
-                  width="1200"
-                  height="750"
-                  loading="lazy"
-                  decoding="async"
-                  className="relative aspect-[16/10] w-full object-cover object-top transition duration-700 group-hover:scale-[1.04]"
-                />
+                <button
+                  type="button"
+                  onClick={() => setOpenProject(project)}
+                  aria-label={`${t.projects.viewShots}: ${project.title}`}
+                  className="relative block w-full cursor-zoom-in"
+                >
+                  <img
+                    src={project.image}
+                    alt={project.imageAlt[lang]}
+                    width="1200"
+                    height="750"
+                    loading="lazy"
+                    decoding="async"
+                    className="relative aspect-[16/10] w-full object-cover object-top transition duration-700 group-hover:scale-[1.04]"
+                  />
+                </button>
                 <div
                   aria-hidden="true"
-                  className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-ink-900 to-transparent"
+                  className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-ink-900 to-transparent"
                 />
-                <span className="absolute bottom-3 start-3 inline-flex items-center gap-1.5 rounded-full border border-emerald-300/25 bg-ink-950/75 px-2.5 py-1 text-[10px] font-medium text-emerald-200 backdrop-blur">
-                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" aria-hidden="true" />
-                  {t.projects.deployedNote}
+                <span
+                  className={`absolute bottom-3 start-3 inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[10px] font-medium backdrop-blur ${
+                    project.badge
+                      ? 'border-amber-300/25 bg-ink-950/75 text-amber-200'
+                      : 'border-emerald-300/25 bg-ink-950/75 text-emerald-200'
+                  }`}
+                >
+                  <span
+                    aria-hidden="true"
+                    className={`h-1.5 w-1.5 rounded-full ${project.badge ? 'bg-amber-400' : 'bg-emerald-400'}`}
+                  />
+                  {project.badge ? project.badge[lang] : t.projects.deployedNote}
                 </span>
               </div>
 
@@ -134,6 +158,14 @@ export default function Projects() {
           })}
         </div>
       </div>
+
+      <Lightbox
+        open={Boolean(openProject)}
+        images={openProject ? shotsFor(openProject) : []}
+        caption={openProject ? `${openProject.title} — ${openProject.tagline[lang]}` : ''}
+        closeLabel={t.education.certClose}
+        onClose={() => setOpenProject(null)}
+      />
     </Section>
   )
 }

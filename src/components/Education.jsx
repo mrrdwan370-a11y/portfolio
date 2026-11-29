@@ -124,8 +124,11 @@ export default function Education() {
 
       <Lightbox
         open={Boolean(openCertificate)}
-        src={openCertificate ? openCertificate.image : ''}
-        alt={openCertificate ? openCertificate.imageAlt[lang] : ''}
+        images={
+          openCertificate
+            ? [{ src: openCertificate.image, alt: openCertificate.imageAlt[lang], label: null }]
+            : []
+        }
         caption={
           openCertificate
             ? `${openCertificate.title[lang]} — ${openCertificate.provider}, ${openCertificate.programme[lang]}`
