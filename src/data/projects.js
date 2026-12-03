@@ -3,6 +3,30 @@ import { asset } from './profile'
 // Projects that are deployed and running right now, with their real links.
 export const featuredProjects = [
   {
+    id: 'eyeclassifier',
+    title: 'Eye Disease Classifier',
+    badge: { en: 'Educational demo', ar: 'نسخة تعليمية' },
+    tagline: {
+      en: 'Fundus image classification with a fine-tuned ResNet18',
+      ar: 'تصنيف صور قاع العين بنموذج ResNet18 مُدرَّب',
+    },
+    description: {
+      en: 'A Gradio web app that takes an uploaded fundus (retina) image and returns the probability of four classes: cataract, diabetic retinopathy, glaucoma, or normal. The model is a ResNet18 fine-tuned in PyTorch, and the training project includes a Grad-CAM script that visualises which parts of the image the model looks at. A quick check on 20 exported test images gave 15 correct, a sample far too small to count as an evaluation. The app is an educational demo only, not a medical diagnosis tool.',
+      ar: 'تطبيق ويب مبني بـ Gradio يستقبل صورة لقاع العين (الشبكية) ويعرض احتمالات أربع فئات: المياه البيضاء (الكتاراكت)، اعتلال الشبكية السكري، الجلوكوما، أو طبيعي. النموذج ResNet18 أُعيد تدريبه بـ PyTorch، ويضم مشروع التدريب سكربت Grad-CAM يوضّح أي أجزاء الصورة ينظر إليها النموذج. فحص سريع على 20 صورة اختبار مصدّرة أعطى 15 نتيجة صحيحة، وهي عينة أصغر بكثير من أن تُعد تقييمًا. التطبيق نسخة تعليمية فقط وليس أداة تشخيص طبي.',
+    },
+    stack: ['PyTorch', 'ResNet18', 'Gradio', 'Grad-CAM', 'Hugging Face Spaces'],
+    image: asset('img/project-eyeclassifier.webp'),
+    imageAlt: {
+      en: 'Eye Disease Classifier Gradio app with a fundus image upload box and a prediction panel',
+      ar: 'تطبيق Eye Disease Classifier المبني بـ Gradio مع مربع رفع صورة قاع العين ولوحة التنبؤ',
+    },
+    links: {
+      live: 'https://omar-99-eye-disease-classifier.hf.space/',
+      code: null,
+    },
+    accent: 'from-emerald-500/40 via-teal-500/25 to-sky-400/25',
+  },
+  {
     id: 'nilecare',
     title: 'Nile Care Hospital Portal',
     badge: { en: 'Course project', ar: 'مشروع دراسي' },
