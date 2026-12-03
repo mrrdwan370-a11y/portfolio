@@ -92,15 +92,17 @@ export default function Projects() {
                 ) : null}
 
                 <div className="mt-auto flex flex-wrap items-center gap-2 pt-6">
-                  <a
-                    href={project.links.live}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="btn-primary !px-4 !py-2 text-xs"
-                  >
-                    {t.projects.live}
-                    <ArrowUpRight className="h-3.5 w-3.5 rtl:-scale-x-100" aria-hidden="true" />
-                  </a>
+                  {project.links.live ? (
+                    <a
+                      href={project.links.live}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn-primary !px-4 !py-2 text-xs"
+                    >
+                      {t.projects.live}
+                      <ArrowUpRight className="h-3.5 w-3.5 rtl:-scale-x-100" aria-hidden="true" />
+                    </a>
+                  ) : null}
                   {project.links.code ? (
                     <a
                       href={project.links.code}

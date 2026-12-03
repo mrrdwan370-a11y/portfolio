@@ -3,6 +3,29 @@ import { asset } from './profile'
 // Projects that are deployed and running right now, with their real links.
 export const featuredProjects = [
   {
+    id: 'nilecare',
+    title: 'Nile Care Hospital Portal',
+    badge: { en: 'Course project', ar: 'مشروع دراسي' },
+    tagline: {
+      en: 'A patient appointments portal, attacked and then secured',
+      ar: 'بوابة حجز مواعيد مرضى، هُوجمت ثم أُمّنت',
+    },
+    description: {
+      en: 'The Option 2 project for the Cybersecurity Basics course: a hospital appointments portal in Flask and SQLite with patient and staff roles, built vulnerable on purpose (SQL injection, IDOR, MD5 passwords), attacked in a local lab with sqlmap and OWASP ZAP, then rebuilt with parameterized queries, bcrypt, role and ownership checks, CSRF tokens, login lockout, secure cookies and HTTPS. The repository keeps both builds, the scan reports before and after, and the recorded attack session.',
+      ar: 'مشروع اختيار ٢ لمادة أساسيات الأمن السيبراني: بوابة مواعيد لمستشفى مبنية بـ Flask وSQLite بصلاحيات مريض وموظف، بُنيت ضعيفة بشكل مقصود (حقن SQL، IDOR، تشفير MD5)، وهُوجمت في مختبر محلي بـ sqlmap وOWASP ZAP، ثم أُعيد بناؤها باستعلامات مُعاملة، وbcrypt، وفحص صلاحيات، ورموز CSRF، وقفل الحساب، وكوكيز آمنة، وHTTPS. المستودع يحتفظ بالنسختين وتقارير الفحص قبل وبعد وجلسة الهجوم المسجلة.',
+    },
+    stack: ['Flask', 'SQLite', 'sqlmap', 'OWASP ZAP', 'bcrypt'],
+    image: asset('img/project-nilecare.webp'),
+    imageAlt: {
+      en: 'Cover of the Nile Care Hospital patient appointments portal project',
+      ar: 'غلاف مشروع بوابة مواعيد مستشفى النيل',
+    },
+    links: {
+      code: 'https://github.com/mrrdwan370-a11y/nile-care-hospital-portal',
+    },
+    accent: 'from-cyan-500/40 via-teal-500/25 to-emerald-400/25',
+  },
+  {
     id: 'edudub',
     title: 'EduDub AI',
     tagline: {
