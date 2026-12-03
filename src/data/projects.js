@@ -21,6 +21,7 @@ export const featuredProjects = [
       ar: 'غلاف مشروع بوابة مواعيد مستشفى النيل',
     },
     links: {
+      live: 'https://nilecare.pythonanywhere.com/',
       code: 'https://github.com/mrrdwan370-a11y/nile-care-hospital-portal',
     },
     accent: 'from-cyan-500/40 via-teal-500/25 to-emerald-400/25',
