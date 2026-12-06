@@ -42,7 +42,7 @@ export const translations = {
       cvNote: 'The CV is not uploaded yet. Email me and I will send it over.',
       portraitAlt: 'Portrait of Omar Radwan',
       stats: [
-        { value: '3', label: 'live products' },
+        { value: '10', label: 'live products' },
         { value: '6', label: 'skill areas' },
         { value: 'AR/EN', label: 'bilingual builds' },
       ],
@@ -82,7 +82,7 @@ export const translations = {
       eyebrow: 'Projects',
       title: 'Live products, not mockups',
       subtitle:
-        'Five deployed applications with real links, one course project, plus concepts I am working towards.',
+        'Ten deployed applications with real links, plus the concepts I am working towards.',
       live: 'Live demo',
       code: 'Source code',
       models: 'Models',
@@ -197,7 +197,7 @@ export const translations = {
       cvNote: 'السيرة الذاتية لم تُرفع بعد. راسلني على البريد وسأرسلها لك.',
       portraitAlt: 'صورة عمر رضوان',
       stats: [
-        { value: '3', label: 'منتجات حية' },
+        { value: '10', label: 'منتجات حية' },
         { value: '6', label: 'مجالات مهارة' },
         { value: 'AR/EN', label: 'نسختان لغويتان' },
       ],
@@ -235,7 +235,7 @@ export const translations = {
     projects: {
       eyebrow: 'المشاريع',
       title: 'منتجات حية، لا مجسمات',
-      subtitle: 'خمسة تطبيقات منشورة بروابط حقيقية، ومشروع دراسي، إضافة إلى أفكار أعمل على الوصول إليها.',
+      subtitle: 'عشرة تطبيقات منشورة بروابط حقيقية، إضافة إلى أفكار أعمل على الوصول إليها.',
       live: 'عرض حي',
       code: 'الكود المصدري',
       models: 'النماذج',
