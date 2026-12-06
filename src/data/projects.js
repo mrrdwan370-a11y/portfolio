@@ -27,6 +27,30 @@ export const featuredProjects = [
     accent: 'from-emerald-500/40 via-teal-500/25 to-sky-400/25',
   },
   {
+    id: 'agrivision',
+    title: 'AgriVision AI',
+    badge: { en: 'Phase 1', ar: 'المرحلة الأولى' },
+    tagline: {
+      en: 'Farm management platform, first phase',
+      ar: 'منصة لإدارة المزارع، المرحلة الأولى',
+    },
+    description: {
+      en: 'Phase 1 of a larger plan: farm management, image validation, dashboard. AI models not trained yet.',
+      ar: 'المرحلة الأولى من خطة أكبر: إدارة المزارع، والتحقق من الصور، ولوحة المتابعة. نماذج الذكاء الاصطناعي لم تُدرَّب بعد.',
+    },
+    stack: ['Gradio', 'Python', 'Hugging Face Spaces'],
+    image: asset('img/project-agrivision.webp'),
+    imageAlt: {
+      en: 'AgriVision AI home page with sign-in and farm statistics',
+      ar: 'الصفحة الرئيسية لـ AgriVision AI مع تسجيل الدخول وإحصاءات المزرعة',
+    },
+    links: {
+      live: 'https://omar-99-agrivision-ai.hf.space/',
+      code: 'https://huggingface.co/spaces/omar-99/agrivision-ai',
+    },
+    accent: 'from-lime-500/40 via-emerald-500/25 to-teal-400/25',
+  },
+  {
     id: 'nilecare',
     title: 'Nile Care Hospital Portal',
     badge: { en: 'Course project', ar: 'مشروع دراسي' },
