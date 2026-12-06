@@ -3,6 +3,29 @@ import { asset } from './profile'
 // Projects that are deployed and running right now, with their real links.
 export const featuredProjects = [
   {
+    id: 'aqarmind',
+    title: 'AqarMind AI',
+    tagline: {
+      en: 'Egyptian residential property price estimator',
+      ar: 'مُقدِّر أسعار العقارات السكنية في مصر',
+    },
+    description: {
+      en: 'A LightGBM model trained on 15,217 real PropertyFinder Egypt listings, out of a cleaned set of 17,943, that estimates the asking price of a residential property from its governorate, district, property type, area, bedrooms and bathrooms. Every estimate comes with a 90% prediction interval, per-request SHAP contributions in Arabic, and a warning when the property falls outside the training distribution. On an independent held-out test set of 2,726 properties the model scores MAE 4,517,431 EGP, R² 0.752 and MAPE 31.4%. The training prices are asking prices from listings, not completed sale transactions.',
+      ar: 'نموذج LightGBM مُدرَّب على 15,217 إعلانًا حقيقيًا من PropertyFinder مصر، من أصل 17,943 إعلانًا بعد التنظيف، ويقدّر سعر الطلب لعقار سكني من المحافظة والمنطقة ونوع العقار والمساحة وغرف النوم والحمامات. كل تقدير يأتي مع نطاق تنبؤ بنسبة 90%، وإسهامات SHAP لكل طلب بالعربية، وتنبيه عندما يقع العقار خارج نطاق بيانات التدريب. على مجموعة اختبار مستقلة محجوزة من 2,726 عقارًا يحقق النموذج MAE قدره 4,517,431 جنيهًا وR² 0.752 وMAPE 31.4%. أسعار التدريب هي أسعار طلب من الإعلانات وليست صفقات بيع مكتملة.',
+    },
+    stack: ['LightGBM', 'Python', 'Django', 'SHAP', 'In-browser inference'],
+    image: asset('img/project-aqarmind.webp'),
+    imageAlt: {
+      en: 'AqarMind AI estimator showing a Cairo villa estimate of 26,859,164 EGP with its 90% prediction interval',
+      ar: 'تطبيق AqarMind AI يعرض تقديرًا لفيلا في القاهرة بـ 26,859,164 جنيهًا مع نطاق التنبؤ 90%',
+    },
+    links: {
+      live: 'https://mrrdwan370-a11y.github.io/aqarmind-ai/',
+      code: 'https://github.com/mrrdwan370-a11y/aqarmind-ai',
+    },
+    accent: 'from-blue-500/40 via-indigo-500/25 to-sky-400/25',
+  },
+  {
     id: 'eyeclassifier',
     title: 'Eye Disease Classifier',
     badge: { en: 'Educational demo', ar: 'نسخة تعليمية' },
