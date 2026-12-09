@@ -1,0 +1,464 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>AqarMind AI · Omar Radwan</title>
+<meta name="description" content="AqarMind AI: a LightGBM model trained on 15,217 of 17,943 cleaned PropertyFinder listings that runs in the browser." />
+<meta property="og:title" content="AqarMind AI · Omar Radwan" />
+<meta property="og:description" content="AqarMind AI: a LightGBM model trained on 15,217 of 17,943 cleaned PropertyFinder listings that runs in the browser." />
+<meta property="og:type" content="article" />
+<meta name="theme-color" content="#0a0f0d" />
+<link rel="icon" href="favicon.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css" />
+<style>
+.pj-wrap{max-width:820px;margin-inline:auto;padding:clamp(22px,4vw,44px) clamp(16px,4vw,24px) 80px}
+.pj-back{display:inline-flex;align-items:center;gap:8px;font-size:.85rem;color:var(--dim-2);margin-bottom:clamp(20px,4vw,34px)}
+.pj-back:hover{color:var(--acc)}
+.pj-cat{font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--acc);font-weight:700}
+.pj-h1{font-size:clamp(2rem,7vw,3.2rem);font-weight:900;line-height:1.1;margin:10px 0 16px;letter-spacing:-.02em}
+html[lang="ar"] .pj-h1{line-height:1.2;letter-spacing:0}
+.pj-lead{color:var(--dim);font-size:clamp(1rem,2.6vw,1.1rem);line-height:1.9;max-width:62ch}
+.pj-sec{margin-top:clamp(30px,6vw,46px)}
+.pj-sec h2{font-size:clamp(1.1rem,3vw,1.35rem);font-weight:800;margin-bottom:12px;display:flex;align-items:center;gap:10px}
+.pj-sec h2::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--acc);flex:none}
+.pj-sec p{color:var(--dim);line-height:1.95;font-size:.97rem}
+.pj-sec ul{display:grid;gap:10px;margin-top:4px}
+.pj-sec li{position:relative;padding-inline-start:20px;color:var(--dim);line-height:1.9;font-size:.95rem}
+.pj-sec li::before{content:"";position:absolute;inset-inline-start:4px;top:.72em;width:6px;height:6px;border-radius:50%;background:var(--acc);opacity:.85}
+.pj-stack{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.pj-stack span{border:1px solid var(--line-2);border-radius:999px;padding:6px 13px;font-size:.8rem;color:var(--dim);background:rgba(255,255,255,.03)}
+.pj-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:clamp(30px,6vw,44px);padding-top:clamp(22px,4vw,30px);border-top:1px solid var(--line)}
+.pj-note{margin-top:18px;font-size:.78rem;color:var(--dim-2);line-height:1.7}
+.pj-more{margin-top:clamp(34px,6vw,50px);display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="index.html">
+      <span class="mark">ع</span>
+      <span class="brand-txt"><strong><span class="ar">عمر رضوان</span><span class="en">Omar Radwan</span></strong><small><span class="ar">مهندس ذكاء اصطناعي</span><span class="en">AI Engineer</span></small></span>
+    </a>
+    <nav class="nav"><a href="index.html#work"><span class="ar">المشاريع</span><span class="en">Work</span></a><a href="index.html#stack"><span class="ar">الأدوات</span><span class="en">Stack</span></a><a href="index.html#about"><span class="ar">عني</span><span class="en">About</span></a><a href="index.html#contact"><span class="ar">تواصل</span><span class="en">Contact</span></a></nav>
+    <div class="topbar-act"><a class="lang" id="langBtn" href="#">EN</a></div>
+  </div>
+</header>
+<main class="pj-wrap">
+  <a class="pj-back" href="index.html#work"><span class="ar">رجوع للمشاريع</span><span class="en">Back to projects</span></a>
+  <p class="pj-cat" id="cat"></p>
+  <h1 class="pj-h1" id="name"></h1>
+  <p class="pj-lead" id="lead"></p>
+  <section class="pj-sec"><h2><span class="ar">المشكلة ولمين</span><span class="en">The problem and who it is for</span></h2><p id="prob"></p></section>
+  <section class="pj-sec"><h2><span class="ar">مبني بإيه</span><span class="en">What it is built with</span></h2><p id="arch"></p><div class="pj-stack" id="stack"></div></section>
+  <section class="pj-sec"><h2><span class="ar">اللي شغال النهارده</span><span class="en">What works today</span></h2><ul id="works"></ul></section>
+  <section class="pj-sec"><h2><span class="ar">الجزء الصعب</span><span class="en">The hard part</span></h2><p id="hard"></p></section>
+  <div class="pj-links" id="links"></div>
+  <p class="pj-note"><span class="ar">الأرقام هنا من المستودع أو التطبيق نفسه. اللي مش متحقَّق منه مش مكتوب.</span><span class="en">Numbers here come from the project's own repository or app. Anything unverified is left out.</span></p>
+  <div class="pj-more"><a class="btn btn-ghost" href="index.html#work"><span class="ar">كل المشاريع</span><span class="en">All projects</span></a><a class="btn btn-ghost" href="index.html#contact"><span class="ar">تواصل</span><span class="en">Contact</span></a></div>
+</main>
+<script>
+const DATA = {
+ "aqarmind": {
+  "slug": "aqarmind",
+  "name": "AqarMind AI",
+  "cat_ar": "تعلّم آلي",
+  "cat_en": "Machine learning",
+  "live": "https://mrrdwan370-a11y.github.io/aqarmind-ai/",
+  "code": "https://github.com/mrrdwan370-a11y/aqarmind-ai",
+  "stack": [
+   "Python",
+   "LightGBM",
+   "SHAP",
+   "Django",
+   "WebAssembly"
+  ],
+  "prob_ar": "أسعار الشقق في مصر مبنية على التخمين: الإعلانات متفرقة، والمشتري أو البائع ماعندوش رقم يبدأ منه. الأداة بتقدّر سعر الشقة من مواصفاتها وبتقول مدى ثقتها في التقدير. الجمهور: مشتري، بائع، ووسيط عقاري.",
+  "prob_en": "Apartment prices in Egypt run on guesswork: listings are scattered and neither buyer nor seller has a number to start from. This estimates a flat's price from its attributes and states how confident it is. Built for buyers, sellers and agents.",
+  "arch_ar": "النموذج مدرَّب في Python بـLightGBM، وبعدين اتصدّر شجرة بشجرة واشتغل جوه المتصفح، فالتقدير بيحصل من غير سيرفر بايثون. كل تقدير بياخد نطاق ثقة 90% وإسهامات SHAP.",
+  "arch_en": "The model is trained in Python with LightGBM, then exported tree by tree and evaluated in the browser, so a prediction needs no Python server. Every estimate carries a 90% interval and SHAP contributions.",
+  "works_ar": [
+   "15,217 إعلانًا للتدريب من أصل 17,943 إعلانًا حقيقيًا بعد التنظيف من PropertyFinder، أسعار مطلوبة، أغسطس–سبتمبر 2025.",
+   "على 2,726 عقارًا في اختبار محجوز: R² 0.752 وMAPE 31.4%، وMAE 4,517,431 جنيهًا.",
+   "تنبيه لما العقار يخرج عن نطاق البيانات، ونسخة النموذج مع كل تقدير."
+  ],
+  "works_en": [
+   "15,217 training listings from a cleaned set of 17,943 real PropertyFinder listings, asking prices, Aug–Sep 2025.",
+   "On 2,726 held-out properties: R² 0.752, MAPE 31.4%, MAE 4,517,431 EGP.",
+   "A warning when a property falls outside the training data, and the model version on every estimate."
+  ],
+  "hard_ar": "إن الموديل يشتغل في المتصفح بنفس نتيجة بايثون بالظبط: أقصى فرق نسبي 1.9e-16 على 20 عقارًا محجوزًا. والصعوبة التانية إن الأسعار أسعار مطلوبة مش صفقات مكتملة، والصفحة بتقول كده صريح.",
+  "hard_en": "Making the model run in the browser with the same output as Python: max relative difference 1.9e-16 across 20 random held-out properties. The second problem is that the prices are asking prices, not completed sales, and the page says so plainly."
+ },
+ "law": {
+  "slug": "law",
+  "name": "منصة القانون المصري",
+  "name_en": "Egyptian Law Platform",
+  "cat_ar": "بحث قانوني",
+  "cat_en": "Legal search",
+  "live": "https://egyptian-law-platform.vercel.app/",
+  "code": null,
+  "stack": [
+   "Arabic-first web app",
+   "Corpus search",
+   "Source-cited answers"
+  ],
+  "prob_ar": "النصوص القانونية والأحكام في مصر متفرقة، والبحث عن المادة اللي ورا إجابة بياخد وقت. المنصة بتجمع النصوص وترجّع مع كل إجابة المادة اللي جاية منها. الجمهور: محامي، طالب حقوق، وباحث.",
+  "prob_en": "Egyptian statutes and rulings are scattered, and finding the article behind an answer takes time. The platform gathers the texts and returns the article each answer came from. Built for lawyers, law students and researchers.",
+  "arch_ar": "تطبيق ويب عربي أولًا: قاعدة نصوص محمّلة، بحث فيها، ومساعد بيرجّع إجابة مربوطة بالمادة. الكود مش منشور، فالصفحة دي بتوصف اللي التطبيق بيعمله فعليًا.",
+  "arch_en": "An Arabic-first web app: a loaded corpus, search over it, and an assistant that returns an answer tied to its article. The code is not public, so this page describes what the live app actually does.",
+  "works_ar": [
+   "454 قانونًا و20,920 مادة و23 حكمًا من المحكمة الدستورية العليا في القاعدة.",
+   "كل إجابة مربوطة بالمادة اللي جاية منها، ومذكرات قانونية وصياغة عقود على نفس القاعدة.",
+   "عربي وإنجليزي، وبيوضّح إن المرجع الرسمي الوحيد هو الجريدة الرسمية."
+  ],
+  "works_en": [
+   "454 statutes, 20,920 articles and 23 Supreme Constitutional Court rulings in the corpus.",
+   "Every answer is tied to the article it came from, with legal memos and contract drafting on the same corpus.",
+   "Arabic and English, and it states that the only official reference is the Official Gazette."
+  ],
+  "hard_ar": "إن المساعد ما يجيبش من برّه النصوص المحمّلة، وكل إجابة تفضل مربوطة بمادتها ومصدرها.",
+  "hard_en": "Keeping the assistant inside the loaded texts so every answer stays tied to its article and source."
+ },
+ "taxmate": {
+  "slug": "taxmate",
+  "name": "TaxMate AI",
+  "cat_ar": "ذكاء اصطناعي توليدي",
+  "cat_en": "Generative AI",
+  "live": "https://taxmateai.pythonanywhere.com/",
+  "code": null,
+  "stack": [
+   "Python",
+   "BM25",
+   "RAG",
+   "OCR"
+  ],
+  "prob_ar": "الإجراءات الضريبية المصرية صعب تتلاقى بسرعة، والإجابة الغلط أغلى من مفيش إجابة. المساعد بيجاوب من مستندات معتمدة بس. الجمهور: صاحب مشروع صغير ومحاسب.",
+  "prob_en": "Egyptian tax procedures are hard to look up quickly, and a wrong answer costs more than none. This assistant answers only from verified documents. Built for small business owners and accountants.",
+  "arch_ar": "استرجاع BM25 على مجموعة مستندات معتمدة قبل أي إجابة، وبعدين الرد بيتبني من المقاطع اللي اتلاقت ويسمّي المستند والصفحة.",
+  "arch_en": "BM25 retrieval over a verified document set happens before any answer; the reply is built from the retrieved passages and names its document and page.",
+  "works_ar": [
+   "84 مستندًا معتمدًا في المجموعة.",
+   "كل رد بيذكر المستند والصفحة اللي جاء منهم.",
+   "رفض صريح «الأدلة غير كافية» لما المستندات ما تجاوبش، وتنبيه إن النص المستخرج بالـOCR ممكن يكون فيه أخطاء."
+  ],
+  "works_en": [
+   "84 verified documents in the corpus.",
+   "Every reply names the document and page it came from.",
+   "An explicit “insufficient evidence” refusal when the documents do not answer, and a warning that OCR text may contain errors."
+  ],
+  "hard_ar": "الرفض بدل التخمين: لما المستندات ما تغطّيش السؤال، المساعد بيقول كده بدل ما يخترع إجابة.",
+  "hard_en": "Refusing instead of guessing: when the documents do not cover a question, the assistant says so rather than inventing an answer."
+ },
+ "edumind": {
+  "slug": "edumind",
+  "name": "EduMind AI",
+  "cat_ar": "منصة تعليمية",
+  "cat_en": "EdTech",
+  "live": "https://edumind-ai-production-1a1ed644.up.railway.app",
+  "code": "https://github.com/mrrdwan370-a11y/edumind-ai",
+  "stack": [
+   "Django",
+   "DRF + JWT",
+   "React",
+   "TypeScript",
+   "Tailwind",
+   "RAG"
+  ],
+  "prob_ar": "الطالب بذاكر نفس المحتوى بنفس الطريقة مهما كانت نقاط ضعفه. المنصة بتتبّع إتقان كل موضوع وتبني منه خطة مذاكرة يومية. الجمهور: طالب، مدرّس، وإدارة جامعة.",
+  "prob_en": "Students revise the same material the same way whatever their weak spots are. This tracks mastery per topic and turns it into a daily study plan. Built for students, teachers and university admins.",
+  "arch_ar": "باك-إند Django وDRF بـJWT، وواجهة React وTypeScript. نموذج معرفة للطالب (Bayesian Knowledge Tracing) لكل موضوع، ومحرك تكيفي بيحوّل الفجوات لخطة، وRAG على المستندات المرفوعة بيرجّع إجابة بمصدرها.",
+  "arch_en": "A Django and DRF backend with JWT, and a React and TypeScript frontend. A per-topic student knowledge model (Bayesian Knowledge Tracing) feeds an adaptive engine that turns gaps into a plan, with RAG over uploaded documents returning answers with sources.",
+  "works_ar": [
+   "أربعة أدوار (سوبر أدمن، أدمن جامعة، مدرّس، طالب) بعزل لكل جامعة وسجل تدقيق.",
+   "BKT لكل موضوع مع نسيان المعرفة، وخطة يومية، ومراجعة متباعدة SM-2، واختبارات مولّدة ومكيّفة، والإجابات غير الواضحة بتروح لمراجعة المدرّس.",
+   "كل رقم بيظهر للطالب أو المدرّس محسوب من إجابات وجلسات مسجّلة، والذكاء الاصطناعي بيرجّع «غير مهيّأ» بدل ما يخمّن لو مفيش مفتاح."
+  ],
+  "works_en": [
+   "Four roles (super admin, university admin, teacher, student) with university scoping and an audit log.",
+   "Per-topic Bayesian Knowledge Tracing with retention decay, a daily plan, SM-2 spaced repetition, generated and adaptive quizzes, and unclear answers routed to teacher review.",
+   "Every number shown to a student or teacher is computed from recorded answers and sessions, and AI endpoints return “not configured” instead of guessing when no key is set."
+  ],
+  "hard_ar": "إن كل رقم في المنصة يتحسب من دليل مسجّل، وإن مخرجات الذكاء الاصطناعي تتحقق قبل ما تتحفظ بدل ما تتحفظ زي ما هي.",
+  "hard_en": "Making every number on the platform come from recorded evidence, and validating AI output before it is stored instead of saving whatever comes back."
+ },
+ "edudub": {
+  "slug": "edudub",
+  "name": "EduDub AI",
+  "cat_ar": "تعليم ودبلجة",
+  "cat_en": "Learning and dubbing",
+  "live": "https://edudubai.pythonanywhere.com",
+  "code": "https://github.com/mrrdwan370-a11y/edudub-ai",
+  "stack": [
+   "Django",
+   "Whisper",
+   "Arabic TTS",
+   "FFmpeg",
+   "Cloudflare Worker"
+  ],
+  "prob_ar": "الطالب العربي بيتفرّج على محاضرات إنجليزي، والدبلجة اليدوية بطيئة وغالية. المنصة بتدبلج المحاضرة للعربية وتلخّصها وتولّد منها اختبارات. الجمهور: طالب ومدرّس.",
+  "prob_en": "Arabic students watch English lectures, and dubbing them by hand is slow and expensive. This dubs a lecture into Arabic, summarizes it and generates exams from it. Built for students and teachers.",
+  "arch_ar": "خط دبلجة حقيقي: تفريغ Whisper، ترجمة قابلة للتعديل، أصوات عربية (مصري وفصحى، ذكر وأنثى) متزامنة مع التوقيت الأصلي، ثم إعادة دمج بـFFmpeg خلف Cloudflare Worker.",
+  "arch_en": "A real dubbing pipeline: Whisper transcription, editable translation, Arabic voices (Egyptian and MSA, male and female) synced to the original timeline, then re-muxed with FFmpeg behind a Cloudflare Worker.",
+  "works_ar": [
+   "دبلجة فيديو محاضرة أو رابط يوتيوب مسموح باستخدامه، وإعادة التصدير بعد تعديل الترجمة.",
+   "تحويل تسجيل صوتي لفيديو تعليمي بنسبة 16:9 أو 9:16 أو 1:1، وتلخيص PDF وDOCX وPPTX وTXT مع بطاقات مراجعة SM-2.",
+   "مولّد اختبارات بخمسة أنواع أسئلة، وامتحان مؤقّت مع حفظ تلقائي وتصحيح آلي."
+  ],
+  "works_en": [
+   "Dubs a lecture video or an authorized YouTube link, and re-renders after the translation is edited.",
+   "Turns a voice recording into an explainer video in 16:9, 9:16 or 1:1, and summarizes PDF, DOCX, PPTX and TXT with SM-2 flashcards.",
+   "A quiz generator with five question types, and a timed exam with autosave and automatic grading."
+  ],
+  "hard_ar": "إن الصوت المدبلج يفضل متزامن مع التوقيت الأصلي، وإن إعادة التصدير تشتغل بعد أي تعديل في الترجمة.",
+  "hard_en": "Keeping the dubbed audio locked to the original timeline, and re-rendering cleanly after any edit to the translation."
+ },
+ "smartstudy": {
+  "slug": "smartstudy",
+  "name": "Smart Study AI",
+  "cat_ar": "منصة تعليمية",
+  "cat_en": "EdTech",
+  "live": "https://smartstudyai.pythonanywhere.com",
+  "code": "https://github.com/mrrdwan370-a11y/smartstudy-ai",
+  "stack": [
+   "Django",
+   "Celery",
+   "Redis",
+   "PostgreSQL",
+   "BM25",
+   "i18n"
+  ],
+  "prob_ar": "المذاكرة بتبقى واحدة للكل، ومفيش حد بيشوف الفجوة الحقيقية في الفهم. المنصة بتبني محرّك إتقان لكل موضوع وبتدّي كل دور لوحته. الجمهور: طالب، مدرّس، ولي أمر، مؤسسة.",
+  "prob_en": "Study is one-size-fits-all and nobody sees the real gap in understanding. This builds a mastery engine per topic and gives each role its own dashboard. Built for students, teachers, parents and institutions.",
+  "arch_ar": "Django مع Celery وRedis وPostgres، ومحرك إتقان ونسيان وSM-2 وخطط مذاكرة كلها محسوبة من الإجابات المخزّنة، وBM25 للاسترجاع من المستندات المرفوعة.",
+  "arch_en": "Django with Celery, Redis and Postgres; a mastery, forgetting, SM-2 and planner engine all computed from stored answers, and BM25 retrieval over uploaded documents.",
+  "works_ar": [
+   "خمسة أدوار ولوحات: طالب، مدرّس، ولي أمر، مؤسسة، أدمن.",
+   "بنك أسئلة باختيار تكيفي وتصحيح، وBM25 على PDF وTXT وMD، وسجل تدقيق، وصلاحيات حسب الخطة.",
+   "نداءات LLM حقيقية عبر أي مزوّد متوافق مع OpenAI، مع بديل محلي موسوم بوضوح لما مفيش موديل متاح."
+  ],
+  "works_en": [
+   "Five roles and dashboards: student, teacher, parent, institution and admin.",
+   "A question bank with adaptive selection and grading, BM25 over PDF, TXT and MD, an audit log, and per-plan entitlements.",
+   "Real LLM calls through any OpenAI-compatible endpoint, with a clearly labelled offline fallback when no model is reachable."
+  ],
+  "hard_ar": "إن أرقام التقدّم كلها تتحسب من إجابات مخزّنة مش من تقديرات، وإن حالة الدفع تتحفظ بأمانة بدل ما تتظاهر بالنجاح.",
+  "hard_en": "Keeping every progress figure derived from stored answers rather than estimates, and reporting payment state honestly instead of simulating success."
+ },
+ "omnireply": {
+  "slug": "omnireply",
+  "name": "OmniReply AI",
+  "cat_ar": "أدوات أعمال",
+  "cat_en": "Business tooling",
+  "live": "https://omnireplyai.pythonanywhere.com",
+  "code": "https://github.com/mrrdwan370-a11y/omnireply",
+  "stack": [
+   "Django",
+   "Multi-tenant",
+   "RBAC",
+   "BM25 / RAG",
+   "Celery"
+  ],
+  "prob_ar": "الشركات الصغيرة بتستقبل رسائل على واتساب وفيسبوك وإنستجرام وتليجرام والإيميل والشات، وكل قناة لوحدها. المنصة بتجمعهم في صندوق واحد بردود مقترحة وقاعدة معرفة. الجمهور: فريق خدمة عملاء صغير.",
+  "prob_en": "Small teams take messages on WhatsApp, Messenger, Instagram, Telegram, email and web chat, each in its own place. This gathers them into one inbox with suggested replies and a knowledge base. Built for small support teams.",
+  "arch_ar": "Django متعدد المستأجرين بأدوار وصلاحيات لكل مستأجر، وصندوق موحّد فوق تكاملات القنوات، وقاعدة معرفة باسترجاع BM25 بيردّ من المستندات بس، وCelery للمهام.",
+  "arch_en": "Multi-tenant Django with per-tenant roles and permissions, a unified inbox over channel integrations, a knowledge base with BM25 retrieval that answers only from documents, and Celery for background work.",
+  "works_ar": [
+   "صندوق واحد على ست قنوات، مع CRM ومسار مبيعات وكانبان وأتمتة.",
+   "قاعدة معرفة باسترجاع بيردّ من المستندات، ولما ما يلاقيش بيقول «مش عارف» بدل ما يخترع.",
+   "ويب هوك بفحص توقيع، وويدجت شات، وسجل تدقيق، وواجهة API، واختبارات."
+  ],
+  "works_en": [
+   "One inbox across six channels, with CRM, a sales pipeline, Kanban and automations.",
+   "A knowledge base whose retrieval answers from documents, and says “I don't know” rather than inventing one.",
+   "Signed webhooks, a web chat widget, an audit log, an API and tests."
+  ],
+  "hard_ar": "عزل بيانات كل مستأجر عن التاني، وإن القنوات تفضل «غير متصلة» بأمانة لحد ما تتحط بيانات اعتماد حقيقية.",
+  "hard_en": "Keeping each tenant's data isolated, and leaving channels honestly marked “not connected” until real credentials are entered."
+ },
+ "deepguard": {
+  "slug": "deepguard",
+  "name": "DEEPGUARD AI",
+  "cat_ar": "أمن وميديا",
+  "cat_en": "Security and media",
+  "live": "https://deepguardai.pythonanywhere.com",
+  "code": "https://github.com/mrrdwan370-a11y/deepguard-ai",
+  "stack": [
+   "Django",
+   "DRF",
+   "ONNX",
+   "ViT",
+   "wav2vec2",
+   "OpenCV"
+  ],
+  "prob_ar": "التزييف العميق بقى سهل التوليد وصعب التصديق. المنصة بتفحص صورة أو فيديو أو صوت وبتدّي حكم صريح، وبتقول «مش قاطع» لما الأدلة ما تكفيش. الجمهور: أي حد بيتحقق من ميديا.",
+  "prob_en": "Deepfakes are easy to generate and hard to trust. This examines an image, video or audio file and gives an explicit verdict, saying “inconclusive” when the evidence is not enough. For anyone verifying media.",
+  "arch_ar": "Django وDRF فوق نماذج حقيقية: ViT للصور، أخذ إطارات وOpenCV للفيديو، وwav2vec2 للصوت. النتائج بتتجمّع في تقرير PDF جنائي، والواجهة عربي وإنجليزي.",
+  "arch_en": "Django and DRF over real models: a ViT for images, frame sampling and OpenCV for video, and wav2vec2 for audio. Results are assembled into a forensic PDF report, with an Arabic and English interface.",
+  "works_ar": [
+   "كشف صور مولّدة بكشف وجه ومراجعة EXIF وحكم: مزيف غالبًا، حقيقي غالبًا، أو غير قاطع.",
+   "تحليل فيديو بأخذ إطارات وتواريخ مشبوهة وقفزات في الدرجات، وتحليل الصوت لو موجود، بدمج 0.7 للفيديو و0.3 للصوت ومكتوب في التقرير.",
+   "استوديو توليد صور بنموذج FLUX مع سجل مصدر JSON وعلامة مولّد ظاهرة على الصورة."
+  ],
+  "works_en": [
+   "Image detection with face detection, EXIF review and a verdict: likely fake, likely real, or inconclusive.",
+   "Video analysis with frame sampling, suspicious timestamps and score jumps, plus audio analysis when a track exists, blended 0.7 video to 0.3 audio and printed in the report.",
+   "A generation studio on FLUX with a provenance JSON record and a visible AI-generated label burned into the image."
+  ],
+  "hard_ar": "إن إطارًا واحدًا مشبوهًا ما يدينش فيديو كامل، وإن كل صورة مولّدة تخرج بعلامة وسجل مصدر.",
+  "hard_en": "Making sure one suspicious frame never convicts a whole video, and that every generated image leaves with a label and a provenance record."
+ },
+ "eye": {
+  "slug": "eye",
+  "name": "مصنّف أمراض العين",
+  "name_en": "Eye Disease Classifier",
+  "cat_ar": "رؤية حاسوب",
+  "cat_en": "Computer vision",
+  "live": "https://omar-99-eye-disease-classifier.hf.space/",
+  "code": null,
+  "stack": [
+   "PyTorch",
+   "ResNet18",
+   "Grad-CAM",
+   "Gradio"
+  ],
+  "prob_ar": "عرض تعليمي لتصنيف صور قاع العين: إزاي موديل بيرتّب أربع فئات، وإزاي تقدر تشوف هو بينظر فين. الجمهور: طالب أو أي حد بيتعلم رؤية حاسوب.",
+  "prob_en": "An educational demo of fundus image classification: how a model ranks four classes, and how to see where it is looking. For students learning computer vision.",
+  "arch_ar": "ResNet18 مدرَّب على صور قاع العين، متقدّم بواجهة Gradio، مع Grad-CAM بيطلّع خريطة حرارية على الصورة.",
+  "arch_en": "A ResNet18 trained on fundus images, served through Gradio, with Grad-CAM producing a heat map over the image.",
+  "works_ar": [
+   "بيرتّب أربع فئات على صورة قاع العين.",
+   "Grad-CAM بيوضّح المناطق اللي النموذج اعتمد عليها.",
+   "نسخة تعليمية صريحة، مش أداة تشخيص."
+  ],
+  "works_en": [
+   "Ranks four classes on a fundus image.",
+   "Grad-CAM shows the regions the model relied on.",
+   "Explicitly an educational demo, not a diagnostic tool."
+  ],
+  "hard_ar": "إن النموذج يبقى مقروء مش صندوق أسود: الخريطة الحرارية بتخلي الطالب يحكم على القرار بنفسه.",
+  "hard_en": "Making the model readable instead of a black box: the heat map lets a student judge the decision themselves."
+ },
+ "agrivision": {
+  "slug": "agrivision",
+  "name": "AgriVision AI",
+  "cat_ar": "زراعة",
+  "cat_en": "Agriculture",
+  "live": "https://omar-99-agrivision-ai.hf.space/",
+  "code": null,
+  "stack": [
+   "Python",
+   "Gradio",
+   "HF Spaces"
+  ],
+  "prob_ar": "المرحلة الأولى من منصة زراعة ذكية: إدارة مزارع وحقول، تحقق من الصور، ولوحة متابعة. الجمهور: مدير مزرعة.",
+  "prob_en": "Phase one of a smart agriculture platform: farm and field management, image validation and a monitoring dashboard. For farm managers.",
+  "arch_ar": "تطبيق Gradio على HF Spaces بواجهة إدارة، وتصدير البيانات، والتحقق من الصور المرفوعة.",
+  "arch_en": "A Gradio app on HF Spaces with a management interface, data export and validation of uploaded images.",
+  "works_ar": [
+   "إدارة مزارع وحقول وربط الحقول بالمزرعة.",
+   "تحقق من الصور المرفوعة، ولوحة متابعة، وتصدير CSV وPDF.",
+   "النماذج لسه ما اتدربتش، والموقع بيقول كده بدل ما يدّعي نتيجة."
+  ],
+  "works_en": [
+   "Farm and field management, with fields tied to their farm.",
+   "Uploaded-image validation, a monitoring dashboard, and CSV and PDF export.",
+   "The models are not trained yet, and the site says so instead of implying a result."
+  ],
+  "hard_ar": "إن المرحلة الأولى تنزل بأمانة: كل اللي شغال مكتوب، وكل اللي لسه ما اتعملش مكتوب كمان.",
+  "hard_en": "Shipping an honest phase one: what works is listed, and so is what has not been built yet."
+ },
+ "careerpilot": {
+  "slug": "careerpilot",
+  "name": "CareerPilot AI",
+  "cat_ar": "مهن وتوظيف",
+  "cat_en": "Careers",
+  "live": "https://cpilotomar.pythonanywhere.com/",
+  "code": null,
+  "stack": [
+   "Django",
+   "OpenRouter"
+  ],
+  "prob_ar": "الباحث عن شغل بيبعت سيرته وما بيعرفش ليه اترفضت، ولا هي قريبة قد إيه من الوظيفة. المساعد بيقيّم السيرة مقابل وصف وظيفة حقيقي ويجهّزك للمقابلة. الجمهور: باحث عن شغل.",
+  "prob_en": "Job seekers send a CV without knowing why it was rejected or how close it is to the role. This scores a CV against a real job description and prepares you for the interview. For job seekers.",
+  "arch_ar": "تطبيق Django بيستخدم نماذج عبر OpenRouter: تحليل السيرة، مطابقة وصف الوظيفة، ومقابلات تدريبية بتغذية راجعة.",
+  "arch_en": "A Django app calling models through OpenRouter: CV analysis, job-description matching, and practice interviews with feedback.",
+  "works_ar": [
+   "تحليل سيرة من PDF أو DOCX بدرجة من 100 مع فحص ATS ونحو ونسخة محسّنة.",
+   "بناء سيرة من الصفر وتصديرها PDF، ومدرب مقابلات بتغذية راجعة مصححة وإجابات نموذجية.",
+   "مطابقة وصف وظيفة بدرجة ومهارات ناقصة وخطة تحضير، وخريطة تطوير مع تتبّع تقدّم."
+  ],
+  "works_en": [
+   "CV analysis from PDF or DOCX with a 0-100 score, an ATS check, grammar fixes and an improved version.",
+   "A CV builder with PDF export, and an interview coach with scored feedback and stronger sample answers.",
+   "Job-description matching with a score, missing skills and a prep plan, plus a roadmap with progress tracking."
+  ],
+  "hard_ar": "إن التقييم يبقى مقابل وصف وظيفة حقيقي مش نصايح عامة، وإن الفيدباك يقول إيه الناقص بالظبط.",
+  "hard_en": "Scoring against a real job description rather than generic advice, so the feedback names what is actually missing."
+ },
+ "nilecare": {
+  "slug": "nilecare",
+  "name": "Nile Care",
+  "cat_ar": "أمن تطبيقات",
+  "cat_en": "Application security",
+  "live": "https://nilecare.pythonanywhere.com/",
+  "code": "https://github.com/mrrdwan370-a11y/nile-care-hospital-portal",
+  "stack": [
+   "Flask",
+   "SQLite",
+   "bcrypt",
+   "sqlmap",
+   "OWASP ZAP"
+  ],
+  "prob_ar": "مشروع مادة أمن سيبراني: نبني بوابة مواعيد مرضى، نهاجمها في معمل، وبعدين نأمّنها ونوضّح الفرق. الجمهور: مريض في نسخة تجريبية، والدرس نفسه لأي حد بيتعلم أمن تطبيقات.",
+  "prob_en": "A cybersecurity course project: build a patient appointments portal, attack it in a lab, then secure it and show the difference. The demo is for patients; the lesson is for anyone learning application security.",
+  "arch_ar": "نسختان من نفس التطبيق بـFlask وSQLite: نسخة ضعيفة بشكل مقصود، ونسخة مؤمّنة، ومجلد أدلة فيه مخرجات الهجمات الحقيقية.",
+  "arch_en": "Two builds of the same Flask and SQLite app: one deliberately insecure, one hardened, plus an evidence folder of the real attack output.",
+  "works_ar": [
+   "النسخة الضعيفة فيها SQL injection وIDOR وكلمات سر MD5 ومن غير قفل محاولات.",
+   "النسخة المؤمّنة فيها استعلامات مُعاملة وbcrypt وفحص ملكية ودور وCSRF وقفل محاولات وكوكيز آمنة وHTTPS وهيدرز أمان.",
+   "أدلة حقيقية: مخرجات sqlmap وتقارير ZAP قبل وبعد، والنسخة المؤمّنة شغالة على لينك عام ببيانات تجريبية."
+  ],
+  "works_en": [
+   "The vulnerable build has SQL injection, IDOR, MD5 passwords and no lockout.",
+   "The secured build has parameterised queries, bcrypt, role and ownership checks, CSRF, lockout, secure cookies, HTTPS and security headers.",
+   "Real evidence: sqlmap dumps and ZAP reports before and after, and the secured build runs publicly on synthetic data."
+  ],
+  "hard_ar": "إن الفرق يبان بالدليل مش بالكلام: نفس الهجمة على النسختين، ومخرجاتها في المجلد.",
+  "hard_en": "Showing the difference with evidence rather than claims: the same attack against both builds, with its output kept in the repo."
+ }
+};
+const q = new URLSearchParams(location.search);
+const p = DATA[q.get('p')] || DATA['aqarmind'];
+let lang = q.get('lang') || localStorage.getItem('lang') || 'ar';
+if (['ar','en'].indexOf(lang) === -1) lang = 'ar';
+function apply(){
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+  try { localStorage.setItem('lang', lang); } catch(e) {}
+  const L = lang === 'ar';
+  document.getElementById('cat').textContent = L ? p.cat_ar : p.cat_en;
+  document.getElementById('name').textContent = L ? p.name : (p.name_en || p.name);
+  document.getElementById('lead').textContent = L ? p.prob_ar : p.prob_en;
+  document.getElementById('prob').textContent = L ? p.prob_ar : p.prob_en;
+  document.getElementById('arch').textContent = L ? p.arch_ar : p.arch_en;
+  document.getElementById('hard').textContent = L ? p.hard_ar : p.hard_en;
+  document.getElementById('works').innerHTML = (L ? p.works_ar : p.works_en).map(function(t){return '<li>'+t+'</li>';}).join('');
+  document.getElementById('stack').innerHTML = p.stack.map(function(t){return '<span>'+t+'</span>';}).join('');
+  const live = '<a class="btn btn-primary" href="'+p.live+'" target="_blank" rel="noopener">'+(L?'افتح التطبيق':'Open the live app')+'</a>';
+  const code = p.code ? '<a class="btn btn-ghost" href="'+p.code+'" target="_blank" rel="noopener">'+(L?'الكود':'The code')+'</a>' : '';
+  document.getElementById('links').innerHTML = live + code;
+  document.getElementById('langBtn').textContent = L ? 'EN' : 'AR';
+  document.getElementById('langBtn').setAttribute('href','?p=' + p.slug + '&lang=' + (L?'en':'ar'));
+  document.title = (L ? p.name : (p.name_en || p.name)) + ' · Omar Radwan';
+  document.querySelectorAll('.ar').forEach(function(e){ e.style.display = L?'':'none'; });
+  document.querySelectorAll('.en').forEach(function(e){ e.style.display = L?'none':''; });
+}
+document.getElementById('langBtn').addEventListener('click', function(e){ e.preventDefault(); lang = lang==='ar'?'en':'ar'; apply(); });
+apply();
+</script>
+</body>
+</html>
