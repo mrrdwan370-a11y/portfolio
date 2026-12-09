@@ -35,13 +35,13 @@
 <style>
 .skills{display:grid;gap:clamp(16px,3vw,22px)}
 .skill-group{border:1px solid var(--line);border-radius:var(--r-md);padding:clamp(15px,3vw,20px);background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.008))}
-.skill-group h3{font-size:.78rem;letter-spacing:.07em;text-transform:uppercase;color:var(--acc);margin-bottom:13px;font-weight:800}
+.skill-group h3{font-size:.78rem;letter-spacing:.07em;text-transform:uppercase;color:var(--acc);margin-bottom:8px;font-weight:800}
+.skill-lead{font-size:.8rem;color:var(--dim);line-height:1.6;margin:0 0 14px;max-width:46ch}
 .skill-group ul{display:grid;gap:1px;background:var(--line);border-radius:10px;overflow:hidden}
 .skill-group li{background:var(--bg);padding:10px 13px;display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline}
-.skill-group li b{font-size:.9rem;font-weight:700;color:var(--ink)}
-.skill-group li span{font-size:.76rem;color:var(--dim-2);line-height:1.5}
+.skill-group li b{font-size:.88rem;font-weight:700;color:var(--ink);flex:0 0 auto}
+.skill-group li span{font-size:.76rem;color:var(--dim-2);line-height:1.55;flex:1 1 12ch}
 @media (min-width:880px){.skills{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
-section[id]{scroll-margin-top:80px}
 </style>
 </head>
 <body>
@@ -108,8 +108,8 @@ section[id]{scroll-margin-top:80px}
           <span class="ar">عمر رضوان</span><span class="en">Omar Radwan</span>
         </h1>
         <p class="lede reveal" style="--d:.12s">
-          <span class="ar">مهندس ذكاء اصطناعي ومطور باك-إند بايثون. أبني منتجات كاملة تنزل للناس، من تدريب النموذج لحد الواجهة اللي بتستخدمها.</span>
-          <span class="en">AI engineer and Python backend developer. I build complete products that ship, from training the model to the interface people actually use.</span>
+          <span class="ar">مهندس ذكاء اصطناعي وباك-إند بايثون. أبني المنتج من النموذج لحد الواجهة: موديلات مقاسة على بيانات محجوزة، واسترجاع بيرجّع المادة اللي كل إجابة جاية منها، وواجهة عربية من اليمين لليسار.</span>
+          <span class="en">AI engineer and Python backend developer. I build the product from the model to the interface: models measured on held-out data, retrieval that returns the source behind every answer, and an Arabic interface built right to left.</span>
         </p>
         <div class="hero-cta reveal" style="--d:.18s">
           <a class="btn btn-primary" href="#work">
@@ -413,66 +413,70 @@ section[id]{scroll-margin-top:80px}
         <div>
           <h2><span class="ar">المهارات</span><span class="en">Skills</span></h2>
           <p class="sec-sub">
-            <span class="ar">كل أداة هنا استخدمتها في مشروع شغّال فوق، ومكتوب جنبها فين. مفيش نسب ولا تقييمات.</span>
-            <span class="en">Every tool here was used in a live project above, and the project is named next to it. No percentages, no ratings.</span>
+            <span class="ar">كل أداة هنا استخدمتها في مشروع شغّال فوق، ومكتوب جنبها اللي عملته بيها. مفيش نسب ولا تقييمات.</span>
+            <span class="en">Every tool here was used in a live project above, and each line says what I did with it. No percentages, no ratings.</span>
           </p>
         </div>
       </div>
       <div class="skills">
       <div class="skill-group reveal">
         <h3><span class="ar">الباك-إند</span><span class="en">Backend</span></h3>
+        <p class="skill-lead"><span class="ar">باك-إند Django وFlask، من الموديل والصلاحيات لحد الـAPI اللي الواجهة بتكلّمه.</span><span class="en">Django and Flask backends: the model, the roles, and the API the interface talks to.</span></p>
         <ul>
-          <li><b>Python</b><span>Every project</span></li>
-          <li><b>Django</b><span>EduMind · Smart Study · OmniReply · DEEPGUARD · CareerPilot · EduDub</span></li>
-          <li><b>Django REST Framework + JWT</b><span>EduMind · DEEPGUARD · Smart Study</span></li>
-          <li><b>Flask</b><span>Nile Care</span></li>
-          <li><b>REST APIs</b><span>EduMind · OmniReply · Smart Study · DEEPGUARD</span></li>
-          <li><b>Multi-tenant + RBAC</b><span>OmniReply · EduMind · Smart Study</span></li>
-          <li><b>SQL: SQLite + PostgreSQL</b><span>Nile Care · Smart Study · OmniReply</span></li>
+          <li><b>Python</b><span><span class="ar">كل حاجة فوق مكتوبة بيها: الباك-إند، سكربتات تدريب النماذج، وتنظيف البيانات.</span><span class="en">Everything above is written in it: the backends, the model training scripts, and the data cleaning.</span></span></li>
+          <li><b>Django</b><span><span class="ar">باك-إند EduMind: أربع أدوار، وكل جامعة بتشوف بياناتها هي بس، مع سجل تدقيق.</span><span class="en">EduMind's backend: four roles, each university scoped to its own data, with an audit log.</span></span></li>
+          <li><b>Django REST Framework + JWT</b><span><span class="ar">EduMind وDEEPGUARD: كل طلب على الـAPI بيتوثّق بـJWT وبيتحصر على صاحبه.</span><span class="en">EduMind and DEEPGUARD: every API call authenticated with JWT and scoped to its owner.</span></span></li>
+          <li><b>Flask</b><span><span class="ar">Nile Care: نسختين من نفس التطبيق، واحدة ضعيفة بشكل مقصود وواحدة مؤمّنة.</span><span class="en">Nile Care: two builds of the same Flask app, one deliberately insecure, one hardened.</span></span></li>
+          <li><b>REST APIs</b><span><span class="ar">OmniReply: ست قنوات ورا صندوق واحد، بـwebhooks موقّعة وAPI موثّق.</span><span class="en">OmniReply: six channels behind one inbox, with signed webhooks and a documented API.</span></span></li>
+          <li><b>Multi-tenant + RBAC</b><span><span class="ar">OmniReply: بيانات كل مستأجر معزولة، وأدواره وصلاحياته لوحده.</span><span class="en">OmniReply: each tenant's data isolated, with its own roles and permissions.</span></span></li>
+          <li><b>SQL: SQLite + PostgreSQL</b><span><span class="ar">Smart Study: كل إجابة بتتخزن في Postgres، والإتقان والنسيان والخطة محسوبين من الصفوف دي.</span><span class="en">Smart Study: every answer stored in Postgres, with mastery, forgetting and the daily plan computed from those rows.</span></span></li>
         </ul>
       </div>
       <div class="skill-group reveal">
         <h3><span class="ar">تعلّم الآلة</span><span class="en">Machine learning</span></h3>
+        <p class="skill-lead"><span class="ar">نماذج مدرَّبة ومقاسة على بيانات محجوزة، والأرقام اللي في المشاريع دي جاية من عندها.</span><span class="en">Models trained and measured on held-out data; the numbers on those projects come from it.</span></p>
         <ul>
-          <li><b>LightGBM</b><span>AqarMind</span></li>
-          <li><b>PyTorch · ResNet18 · Grad-CAM</b><span>Eye Disease Classifier</span></li>
-          <li><b>ViT + wav2vec2 (ONNX)</b><span>DEEPGUARD</span></li>
-          <li><b>Bayesian Knowledge Tracing</b><span>EduMind</span></li>
-          <li><b>SM-2 spaced repetition</b><span>Smart Study · EduMind · EduDub</span></li>
-          <li><b>SHAP + prediction intervals</b><span>AqarMind</span></li>
+          <li><b>LightGBM</b><span><span class="ar">AqarMind: نموذج السعر، مدرَّب على 15,217 إعلانًا ومصدَّر شجرة شجرة عشان يشتغل في المتصفح.</span><span class="en">AqarMind's price model, trained on 15,217 listings and exported tree by tree to run in the browser.</span></span></li>
+          <li><b>SHAP + prediction intervals</b><span><span class="ar">كل تقدير في AqarMind بيطلع بنطاق 90% وبمساهمة كل عامل في الرقم.</span><span class="en">Every AqarMind estimate ships with a 90% interval and each feature's contribution to the number.</span></span></li>
+          <li><b>PyTorch · ResNet18 · Grad-CAM</b><span><span class="ar">مصنّف العين: أربع فئات على صورة قاع العين، وخريطة حرارية بتوضّح النموذج بص على فين.</span><span class="en">The eye classifier: four classes on a fundus image, with a heat map showing where the model looked.</span></span></li>
+          <li><b>ViT + wav2vec2 (ONNX)</b><span><span class="ar">DEEPGUARD: ViT للصور، أخذ إطارات للفيديو، وwav2vec2 للصوت، والحكم مدموج 0.7 فيديو و0.3 صوت.</span><span class="en">DEEPGUARD: a ViT for images, frame sampling for video and wav2vec2 for audio, blended 0.7 video to 0.3 audio into one verdict.</span></span></li>
+          <li><b>Bayesian Knowledge Tracing</b><span><span class="ar">EduMind: إتقان كل موضوع بيتحسب من إجابات الطالب، وبيقل مع الوقت لو ما راجعش.</span><span class="en">EduMind: mastery per topic computed from the student's answers, dropping when they stop revising.</span></span></li>
+          <li><b>SM-2 spaced repetition</b><span><span class="ar">Smart Study: ميعاد المراجعة الجاي جاي من آخر استرجاع، وEduDub بيحوّل الملخصات لكروت بنفس الطريقة.</span><span class="en">Smart Study: the next review date comes from the last recall; EduDub turns summaries into flashcards the same way.</span></span></li>
         </ul>
       </div>
       <div class="skill-group reveal">
         <h3><span class="ar">البيانات والاسترجاع</span><span class="en">Data and retrieval</span></h3>
+        <p class="skill-lead"><span class="ar">استرجاع قبل التوليد، وإجابة بتعرف هي جاية من فين.</span><span class="en">Retrieval before generation, and answers that know where they came from.</span></p>
         <ul>
-          <li><b>BM25 retrieval before generation</b><span>TaxMate · OmniReply · Smart Study · Egyptian Law Platform</span></li>
-          <li><b>RAG with source-cited answers</b><span>EduMind · Egyptian Law Platform · TaxMate</span></li>
-          <li><b>PDF, DOCX, PPTX extraction</b><span>EduDub · Smart Study · EduMind</span></li>
-          <li><b>OCR</b><span>TaxMate</span></li>
-          <li><b>Whisper transcription</b><span>EduDub</span></li>
+          <li><b>BM25 retrieval before generation</b><span><span class="ar">TaxMate: بيدوّر في 84 مستندًا معتمدًا الأول، والرد بيتبني من المقاطع اللي اتلاقت.</span><span class="en">TaxMate searches 84 verified documents first and builds the reply from the passages it found.</span></span></li>
+          <li><b>Answers tied to their source</b><span><span class="ar">منصة القانون بترجّع المادة اللي كل إجابة جاية منها، وTaxMate بيسمّي المستند والصفحة.</span><span class="en">The law platform returns the article behind every answer; TaxMate names the document and page.</span></span></li>
+          <li><b>Refusing instead of guessing</b><span><span class="ar">لما المستندات ما تغطّيش السؤال، TaxMate وOmniReply بيقولوا كده بدل ما يخترعوا إجابة.</span><span class="en">When the documents do not cover a question, TaxMate and OmniReply say so instead of inventing an answer.</span></span></li>
+          <li><b>PDF, DOCX, PPTX extraction</b><span><span class="ar">EduDub بيطلّع نص المحاضرة من السلايدات والملاحظات، وSmart Study بيسترجع من PDF وTXT وMD.</span><span class="en">EduDub pulls the lecture text out of uploaded slides and notes; Smart Study retrieves over PDF, TXT and MD.</span></span></li>
+          <li><b>OCR</b><span><span class="ar">TaxMate بيقرأ المستندات الممسوحة، وبيحذّر إن نص الـOCR ممكن يكون فيه أخطاء.</span><span class="en">TaxMate reads scanned tax documents and warns that OCR text may contain errors.</span></span></li>
+          <li><b>Whisper transcription</b><span><span class="ar">EduDub بيفرّغ المحاضرة الأول، وبعد أي تعديل في الترجمة بيعيد التركيب من جديد.</span><span class="en">EduDub transcribes the lecture first, then re-renders after any edit to the translation.</span></span></li>
         </ul>
       </div>
       <div class="skill-group reveal">
         <h3><span class="ar">النشر والتشغيل</span><span class="en">Deployment and running</span></h3>
+        <p class="skill-lead"><span class="ar">كله منشور فعلًا؛ مفيش مشروع هنا سايبه على الجهاز.</span><span class="en">All of it is actually deployed; nothing here is left sitting on a laptop.</span></p>
         <ul>
-          <li><b>PythonAnywhere</b><span>TaxMate · EduDub · Smart Study · OmniReply · DEEPGUARD · CareerPilot · Nile Care</span></li>
-          <li><b>Railway</b><span>EduMind</span></li>
-          <li><b>Vercel</b><span>Egyptian Law Platform</span></li>
-          <li><b>GitHub Pages</b><span>AqarMind · this site</span></li>
-          <li><b>HF Spaces</b><span>Eye Disease Classifier · AgriVision</span></li>
-          <li><b>Docker Compose · Celery · Redis</b><span>Smart Study · OmniReply · EduMind</span></li>
-          <li><b>Cloudflare Worker</b><span>EduDub</span></li>
-          <li><b>FFmpeg</b><span>EduDub</span></li>
+          <li><b>PythonAnywhere</b><span><span class="ar">سبعة من المنتجات دي شغّالة عليه، وNile Care المؤمّن شغّال على بيانات صناعية.</span><span class="en">Seven of the products run there, with Nile Care's secured build live on synthetic data.</span></span></li>
+          <li><b>Railway</b><span><span class="ar">EduMind: باك-إند Django وواجهة React على نفس الخدمة.</span><span class="en">EduMind: the Django backend and React frontend on the same service.</span></span></li>
+          <li><b>Vercel</b><span><span class="ar">منصة القانون المصري.</span><span class="en">The Egyptian Law Platform.</span></span></li>
+          <li><b>GitHub Pages</b><span><span class="ar">نسخة AqarMind اللي بتشتغل في المتصفح، والصفحة اللي انت فيها دي.</span><span class="en">AqarMind's in-browser build, and this page.</span></span></li>
+          <li><b>HF Spaces</b><span><span class="ar">مصنّف العين وAgriVision.</span><span class="en">The eye classifier and AgriVision.</span></span></li>
+          <li><b>Docker Compose · Celery · Redis</b><span><span class="ar">Smart Study وOmniReply بيبعتوا التصحيح والتخطيط وشغل الصندوق لـCelery workers على Redis.</span><span class="en">Smart Study and OmniReply hand grading, planning and inbox jobs to Celery workers backed by Redis.</span></span></li>
+          <li><b>Cloudflare Worker + FFmpeg</b><span><span class="ar">EduDub بيعيد تركيب الصوت المدبلج بـFFmpeg من ورا Cloudflare Worker.</span><span class="en">EduDub re-muxes the dubbed audio with FFmpeg behind a Cloudflare Worker.</span></span></li>
         </ul>
       </div>
       <div class="skill-group reveal">
         <h3><span class="ar">الأدوات والممارسة</span><span class="en">Tools and practice</span></h3>
+        <p class="skill-lead"><span class="ar">الحاجات اللي بتخلّي الشغل ينشر ويتصلّح بدل ما يقف.</span><span class="en">What makes the work ship and hold up instead of stalling.</span></p>
         <ul>
-          <li><b>Git + GitHub</b><span>Every project</span></li>
-          <li><b>sqlmap + OWASP ZAP</b><span>Nile Care</span></li>
-          <li><b>Django tests + pytest</b><span>EduMind · OmniReply · Smart Study</span></li>
-          <li><b>Bilingual AR/EN UI with RTL</b><span>Every project</span></li>
-          <li><b>Chart.js dashboards</b><span>DEEPGUARD</span></li>
+          <li><b>Git + GitHub</b><span><span class="ar">سبعة من المشاريع دي مستودعاتها عامة على GitHub، والخمسة اللي كودها مش منشور صفحتها بتقول كده.</span><span class="en">Seven of these projects have public repos on GitHub; the five with private code say so on their page.</span></span></li>
+          <li><b>Bilingual AR/EN with RTL</b><span><span class="ar">كل منتج فوق شغّال بالعربي والإنجليزي، والصفحة دي كمان.</span><span class="en">Every product above runs in Arabic and English, and so does this page.</span></span></li>
+          <li><b>Django tests + pytest</b><span><span class="ar">EduMind وOmniReply وSmart Study فيهم اختبارات جنب الكود مش بعده.</span><span class="en">EduMind, OmniReply and Smart Study ship tests next to the code, not after it.</span></span></li>
+          <li><b>sqlmap + OWASP ZAP</b><span><span class="ar">Nile Care: نفس الهجمة على النسختين، ومخرجات sqlmap وتقارير ZAP محفوظة كدليل.</span><span class="en">Nile Care: the same attack against both builds, with sqlmap dumps and ZAP reports kept as evidence.</span></span></li>
         </ul>
       </div>
       </div>
