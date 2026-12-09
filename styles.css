@@ -367,3 +367,12 @@ html.js .reveal.in{opacity:1;transform:none;transition:opacity .7s var(--ease),t
   html.js .reveal.in{opacity:1;transform:none;transition:none}
   .btn:hover,.card:hover,.feat:hover .frame{transform:none}
 }
+
+/* hero portrait */
+.hero-photo{
+  display:block;width:96px;height:96px;border-radius:50%;object-fit:cover;object-position:50% 35%;
+  border:1px solid var(--line-2);
+  box-shadow:0 20px 44px -24px rgba(0,0,0,.8),0 0 0 4px rgba(63,211,154,.08);
+  margin:0 0 18px;
+}
+@media (min-width:980px){.hero-photo{width:148px;height:148px;margin-bottom:22px}}
