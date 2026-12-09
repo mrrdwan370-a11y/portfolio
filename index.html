@@ -32,6 +32,16 @@
     document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
   })();
 </script>
+<style>
+.skills{display:grid;gap:clamp(16px,3vw,22px)}
+.skill-group{border:1px solid var(--line);border-radius:var(--r-md);padding:clamp(15px,3vw,20px);background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.008))}
+.skill-group h3{font-size:.78rem;letter-spacing:.07em;text-transform:uppercase;color:var(--acc);margin-bottom:13px;font-weight:800}
+.skill-group ul{display:grid;gap:1px;background:var(--line);border-radius:10px;overflow:hidden}
+.skill-group li{background:var(--bg);padding:10px 13px;display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline}
+.skill-group li b{font-size:.9rem;font-weight:700;color:var(--ink)}
+.skill-group li span{font-size:.76rem;color:var(--dim-2);line-height:1.5}
+@media (min-width:880px){.skills{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+</style>
 </head>
 <body>
 
@@ -171,7 +181,7 @@
           </ul>
           <div class="tags"><span>LightGBM</span><span>Python</span><span>SHAP</span><span>Django</span></div>
           <div class="feat-act">
-            <a class="btn btn-primary" href="https://mrrdwan370-a11y.github.io/aqarmind-ai/" target="_blank" rel="noopener"><span class="ar">افتح الموقع</span><span class="en">Open the site</span><svg class="ico"><use href="#i-arrow"/></svg></a>
+            <a class="btn btn-primary" href="project.html?p=aqarmind" target="_blank" rel="noopener"><span class="ar">افتح الموقع</span><span class="en">Open the site</span><svg class="ico"><use href="#i-arrow"/></svg></a>
             <a class="btn btn-ghost" href="https://github.com/mrrdwan370-a11y/aqarmind-ai" target="_blank" rel="noopener"><svg class="ico"><use href="#i-github"/></svg><span class="ar">الكود</span><span class="en">Code</span></a>
           </div>
         </div>
@@ -198,7 +208,7 @@
           </ul>
           <div class="tags"><span>Full-text search</span><span>BM25</span><span>LLM assistant</span></div>
           <div class="feat-act">
-            <a class="btn btn-primary" href="https://egyptian-law-platform.vercel.app/" target="_blank" rel="noopener"><span class="ar">افتح الموقع</span><span class="en">Open the site</span><svg class="ico"><use href="#i-arrow"/></svg></a>
+            <a class="btn btn-primary" href="project.html?p=law" target="_blank" rel="noopener"><span class="ar">افتح الموقع</span><span class="en">Open the site</span><svg class="ico"><use href="#i-arrow"/></svg></a>
           </div>
         </div>
       </article>
@@ -224,7 +234,7 @@
           </ul>
           <div class="tags"><span>Python</span><span>BM25</span><span>RAG</span></div>
           <div class="feat-act">
-            <a class="btn btn-primary" href="https://taxmateai.pythonanywhere.com/" target="_blank" rel="noopener"><span class="ar">افتح الموقع</span><span class="en">Open the site</span><svg class="ico"><use href="#i-arrow"/></svg></a>
+            <a class="btn btn-primary" href="project.html?p=taxmate" target="_blank" rel="noopener"><span class="ar">افتح الموقع</span><span class="en">Open the site</span><svg class="ico"><use href="#i-arrow"/></svg></a>
           </div>
         </div>
       </article>
@@ -249,7 +259,7 @@
           </ul>
           <div class="tags"><span>Django</span><span>React</span><span>REST</span><span>Railway</span></div>
           <div class="feat-act">
-            <a class="btn btn-primary" href="https://edumind-ai-production-1a1ed644.up.railway.app" target="_blank" rel="noopener"><span class="ar">افتح الموقع</span><span class="en">Open the site</span><svg class="ico"><use href="#i-arrow"/></svg></a>
+            <a class="btn btn-primary" href="project.html?p=edumind" target="_blank" rel="noopener"><span class="ar">افتح الموقع</span><span class="en">Open the site</span><svg class="ico"><use href="#i-arrow"/></svg></a>
             <a class="btn btn-ghost" href="https://github.com/mrrdwan370-a11y/edumind-ai" target="_blank" rel="noopener"><svg class="ico"><use href="#i-github"/></svg><span class="ar">الكود</span><span class="en">Code</span></a>
             <button class="btn btn-ghost play-btn" type="button" data-video="videos/edumind.mp4" data-poster="videos/edumind.jpg"><svg class="ico"><use href="#i-play"/></svg><span class="ar">شاهد الشرح</span><span class="en">Watch the walkthrough</span></button>
           </div>
@@ -263,98 +273,98 @@
 
       <div class="grid">
         <article class="card reveal">
-          <a class="card-media" href="https://edudubai.pythonanywhere.com" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+          <a class="card-media" href="project.html?p=edudub" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
             <img src="img/project-edudub-dubbing.webp" alt="" width="1440" height="900" loading="lazy" />
           </a>
           <div class="card-body">
             <h4>EduDub AI</h4>
             <p><span class="ar">دبلجة محاضرة إنجليزية للعربية بخط حقيقي: تفريغ Whisper، ترجمة، صوت عربي، دمج FFmpeg، خلف Cloudflare Worker.</span><span class="en">English lectures dubbed into Arabic through a real pipeline: Whisper transcription, translation, Arabic speech and FFmpeg muxing behind a Cloudflare Worker.</span></p>
             <div class="tags"><span>Django</span><span>Whisper</span><span>FFmpeg</span></div>
-            <a class="card-link" href="https://edudubai.pythonanywhere.com" target="_blank" rel="noopener"><span class="ar">افتح</span><span class="en">Open</span><svg class="ico"><use href="#i-arrow"/></svg></a>
+            <a class="card-link" href="project.html?p=edudub" target="_blank" rel="noopener"><span class="ar">افتح</span><span class="en">Open</span><svg class="ico"><use href="#i-arrow"/></svg></a>
           </div>
         </article>
 
         <article class="card reveal">
-          <a class="card-media" href="https://smartstudyai.pythonanywhere.com" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+          <a class="card-media" href="project.html?p=smartstudy" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
             <img src="img/project-smartstudy-dashboard.webp" alt="" width="1440" height="900" loading="lazy" />
           </a>
           <div class="card-body">
             <h4>Smart Study AI</h4>
             <p><span class="ar">منصة تعلّم شخصية: شرح بستة أنماط، محرّك إتقان لكل موضوع، توليد اختبارات، تكرار متباعد، ولوحات لخمسة أدوار.</span><span class="en">A personal learning platform: six explanation modes, a mastery engine per topic, quiz generation, spaced repetition and dashboards for five roles.</span></p>
             <div class="tags"><span>Django</span><span>i18n</span><span>SQLite</span></div>
-            <a class="card-link" href="https://smartstudyai.pythonanywhere.com" target="_blank" rel="noopener"><span class="ar">افتح</span><span class="en">Open</span><svg class="ico"><use href="#i-arrow"/></svg></a>
+            <a class="card-link" href="project.html?p=smartstudy" target="_blank" rel="noopener"><span class="ar">افتح</span><span class="en">Open</span><svg class="ico"><use href="#i-arrow"/></svg></a>
           </div>
         </article>
 
         <article class="card reveal">
-          <a class="card-media" href="https://omnireplyai.pythonanywhere.com" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+          <a class="card-media" href="project.html?p=omnireply" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
             <img src="img/project-omnireply-dashboard.webp" alt="" width="1440" height="900" loading="lazy" />
           </a>
           <div class="card-body">
             <h4>OmniReply AI</h4>
             <p><span class="ar">صندوق وارد موحّد للشركات، بردود مقترحة وتصنيف بالذكاء الاصطناعي، وCRM وخط مبيعات وقاعدة معرفة باسترجاع BM25.</span><span class="en">A unified inbox for businesses with AI reply suggestions and classification, plus CRM, a sales pipeline and a knowledge base with BM25 retrieval.</span></p>
             <div class="tags"><span>Django</span><span>Multi-tenant</span><span>BM25</span></div>
-            <a class="card-link" href="https://omnireplyai.pythonanywhere.com" target="_blank" rel="noopener"><span class="ar">افتح</span><span class="en">Open</span><svg class="ico"><use href="#i-arrow"/></svg></a>
+            <a class="card-link" href="project.html?p=omnireply" target="_blank" rel="noopener"><span class="ar">افتح</span><span class="en">Open</span><svg class="ico"><use href="#i-arrow"/></svg></a>
           </div>
         </article>
 
         <article class="card reveal">
-          <a class="card-media" href="https://deepguardai.pythonanywhere.com" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+          <a class="card-media" href="project.html?p=deepguard" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
             <img src="img/project-deepguard.webp" alt="" width="1440" height="900" loading="lazy" />
           </a>
           <div class="card-body">
             <h4>DEEPGUARD AI</h4>
             <p><span class="ar">كشف التزييف العميق والوسائط المولّدة بنماذج ONNX حقيقية، بواجهة عربية وإنجليزية وتقارير تحقيق PDF.</span><span class="en">Deepfake and synthetic media detection running real ONNX models, with an Arabic and English interface and forensic PDF reports.</span></p>
             <div class="tags"><span>Django</span><span>ONNX</span><span>i18n</span></div>
-            <a class="card-link" href="https://deepguardai.pythonanywhere.com" target="_blank" rel="noopener"><span class="ar">افتح</span><span class="en">Open</span><svg class="ico"><use href="#i-arrow"/></svg></a>
+            <a class="card-link" href="project.html?p=deepguard" target="_blank" rel="noopener"><span class="ar">افتح</span><span class="en">Open</span><svg class="ico"><use href="#i-arrow"/></svg></a>
           </div>
         </article>
 
         <article class="card reveal">
-          <a class="card-media" href="https://omar-99-eye-disease-classifier.hf.space/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+          <a class="card-media" href="project.html?p=eye" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
             <img src="img/project-eyeclassifier.webp" alt="" width="1440" height="900" loading="lazy" />
           </a>
           <div class="card-body">
             <h4><span class="ar">مصنّف أمراض العين</span><span class="en">Eye Disease Classifier</span></h4>
             <p><span class="ar">نموذج ResNet18 مدرَّب على صور قاع العين، بيرجّح بين أربع فئات، ومعاه Grad-CAM يوضّح أين ينظر النموذج. نسخة تعليمية.</span><span class="en">A ResNet18 model trained on fundus images that ranks four classes, with Grad-CAM showing where it looks. An educational demo.</span></p>
             <div class="tags"><span>PyTorch</span><span>Gradio</span><span>Grad-CAM</span></div>
-            <a class="card-link" href="https://omar-99-eye-disease-classifier.hf.space/" target="_blank" rel="noopener"><span class="ar">افتح</span><span class="en">Open</span><svg class="ico"><use href="#i-arrow"/></svg></a>
+            <a class="card-link" href="project.html?p=eye" target="_blank" rel="noopener"><span class="ar">افتح</span><span class="en">Open</span><svg class="ico"><use href="#i-arrow"/></svg></a>
           </div>
         </article>
 
         <article class="card reveal">
-          <a class="card-media" href="https://omar-99-agrivision-ai.hf.space/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+          <a class="card-media" href="project.html?p=agrivision" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
             <img src="img/project-agrivision.webp" alt="" width="1440" height="900" loading="lazy" />
           </a>
           <div class="card-body">
             <h4>AgriVision AI</h4>
             <p><span class="ar">المرحلة الأولى من منصة زراعة ذكية: إدارة مزارع وحقول، تحقق من الصور، لوحة متابعة، وتصدير CSV وPDF. النماذج لسه ما اتدربتش، والموقع بيقول كده.</span><span class="en">Phase one of a smart agriculture platform: farm and field management, image validation, a dashboard and CSV and PDF export. The models are not trained yet, and the site says so.</span></p>
             <div class="tags"><span>Gradio</span><span>Python</span><span>HF Spaces</span></div>
-            <a class="card-link" href="https://omar-99-agrivision-ai.hf.space/" target="_blank" rel="noopener"><span class="ar">افتح</span><span class="en">Open</span><svg class="ico"><use href="#i-arrow"/></svg></a>
+            <a class="card-link" href="project.html?p=agrivision" target="_blank" rel="noopener"><span class="ar">افتح</span><span class="en">Open</span><svg class="ico"><use href="#i-arrow"/></svg></a>
           </div>
         </article>
 
         <article class="card reveal">
-          <a class="card-media" href="https://cpilotomar.pythonanywhere.com/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+          <a class="card-media" href="project.html?p=careerpilot" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
             <img src="img/project-careerpilot.webp" alt="" width="1440" height="900" loading="lazy" />
           </a>
           <div class="card-body">
             <h4>CareerPilot AI</h4>
             <p><span class="ar">مساعد مهني بيقيّم السيرة الذاتية مقابل وصف وظيفة حقيقي، ويدرّبك على المقابلات بتغذية راجعة فورية، ويبني خطة تطوير شخصية.</span><span class="en">A career assistant that scores a CV against a real job description, coaches interviews with instant feedback and builds a personal roadmap.</span></p>
             <div class="tags"><span>Django</span><span>OpenRouter</span></div>
-            <a class="card-link" href="https://cpilotomar.pythonanywhere.com/" target="_blank" rel="noopener"><span class="ar">افتح</span><span class="en">Open</span><svg class="ico"><use href="#i-arrow"/></svg></a>
+            <a class="card-link" href="project.html?p=careerpilot" target="_blank" rel="noopener"><span class="ar">افتح</span><span class="en">Open</span><svg class="ico"><use href="#i-arrow"/></svg></a>
           </div>
         </article>
 
         <article class="card reveal">
-          <a class="card-media" href="https://nilecare.pythonanywhere.com/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+          <a class="card-media" href="project.html?p=nilecare" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
             <img src="img/project-nilecare.webp" alt="" width="1440" height="900" loading="lazy" />
           </a>
           <div class="card-body">
             <h4>Nile Care</h4>
             <p><span class="ar">بوابة مواعيد مرضى بـ Flask اتبنت ضعيفة بشكل مقصود، اتّهاجمت بـ sqlmap وOWASP ZAP، وبعدها اتعادت باستعلامات مُعاملة وbcrypt وCSRF.</span><span class="en">A patient appointments portal in Flask, built vulnerable on purpose, attacked with sqlmap and OWASP ZAP, then rebuilt with parameterised queries, bcrypt and CSRF tokens.</span></p>
             <div class="tags"><span>Flask</span><span>SQLite</span><span>OWASP ZAP</span></div>
-            <a class="card-link" href="https://nilecare.pythonanywhere.com/" target="_blank" rel="noopener"><span class="ar">افتح</span><span class="en">Open</span><svg class="ico"><use href="#i-arrow"/></svg></a>
+            <a class="card-link" href="project.html?p=nilecare" target="_blank" rel="noopener"><span class="ar">افتح</span><span class="en">Open</span><svg class="ico"><use href="#i-arrow"/></svg></a>
           </div>
         </article>
       </div>
@@ -368,57 +378,68 @@
         <div>
           <h2><span class="ar">اللي بشتغل بيه</span><span class="en">What I build with</span></h2>
           <p class="sec-sub">
-            <span class="ar">مفيش نسب مئوية ولا نجوم. دي الأدوات اللي استخدمتها فعليًا في المشاريع اللي فوق.</span>
-            <span class="en">No percentages, no star ratings. These are the tools I actually used in the projects above.</span>
+            <span class="ar">كل أداة هنا استخدمتها في مشروع شغّال فوق، ومكتوب جنبها فين. مفيش نسب ولا تقييمات.</span>
+            <span class="en">Every tool here was used in a live project above, and the project is named next to it. No percentages, no ratings.</span>
           </p>
         </div>
       </div>
-      <div class="stack">
-        <div class="stack-group reveal">
-          <h3><span class="ar">البرمجة</span><span class="en">Programming</span></h3>
-          <div class="chips">
-            <button class="chip" type="button" data-video="videos/python.mp4" data-poster="videos/python.jpg">Python <svg class="ico play"><use href="#i-play"/></svg></button>
-            <button class="chip" type="button" data-video="videos/javascript.mp4" data-poster="videos/javascript.jpg">JavaScript <svg class="ico play"><use href="#i-play"/></svg></button>
-          </div>
-        </div>
-        <div class="stack-group reveal">
-          <h3><span class="ar">الباك-إند</span><span class="en">Backend</span></h3>
-          <div class="chips">
-            <button class="chip" type="button" data-video="videos/django.mp4" data-poster="videos/django.jpg">Django <svg class="ico play"><use href="#i-play"/></svg></button>
-            <button class="chip" type="button" data-video="videos/rest-apis.mp4" data-poster="videos/rest-apis.jpg">REST APIs <svg class="ico play"><use href="#i-play"/></svg></button>
-          </div>
-        </div>
-        <div class="stack-group reveal">
-          <h3><span class="ar">الواجهات</span><span class="en">Frontend</span></h3>
-          <div class="chips">
-            <button class="chip" type="button" data-video="videos/html5.mp4" data-poster="videos/html5.jpg">HTML5 <svg class="ico play"><use href="#i-play"/></svg></button>
-            <button class="chip" type="button" data-video="videos/css3.mp4" data-poster="videos/css3.jpg">CSS3 <svg class="ico play"><use href="#i-play"/></svg></button>
-            <button class="chip" type="button" data-video="videos/bootstrap.mp4" data-poster="videos/bootstrap.jpg">Bootstrap <svg class="ico play"><use href="#i-play"/></svg></button>
-            <button class="chip" type="button" data-video="videos/responsive.mp4" data-poster="videos/responsive.jpg"><span class="ar">تصميم متجاوب</span><span class="en">Responsive design</span> <svg class="ico play"><use href="#i-play"/></svg></button>
-          </div>
-        </div>
-        <div class="stack-group reveal">
-          <h3><span class="ar">قواعد البيانات</span><span class="en">Databases</span></h3>
-          <div class="chips">
-            <button class="chip" type="button" data-video="videos/postgresql.mp4" data-poster="videos/postgresql.jpg">PostgreSQL <svg class="ico play"><use href="#i-play"/></svg></button>
-            <button class="chip" type="button" data-video="videos/sqlite.mp4" data-poster="videos/sqlite.jpg">SQLite <svg class="ico play"><use href="#i-play"/></svg></button>
-          </div>
-        </div>
-        <div class="stack-group reveal">
-          <h3><span class="ar">الذكاء الاصطناعي</span><span class="en">Artificial intelligence</span></h3>
-          <div class="chips">
-            <button class="chip" type="button" data-video="videos/artificial-intelligence.mp4" data-poster="videos/artificial-intelligence.jpg"><span class="ar">تعلّم آلي</span><span class="en">Machine learning</span> <svg class="ico play"><use href="#i-play"/></svg></button>
-            <button class="chip" type="button" data-video="videos/generative-ai.mp4" data-poster="videos/generative-ai.jpg"><span class="ar">ذكاء اصطناعي توليدي</span><span class="en">Generative AI</span> <svg class="ico play"><use href="#i-play"/></svg></button>
-            <button class="chip" type="button" data-video="videos/ai-powered-applications.mp4" data-poster="videos/ai-powered-applications.jpg"><span class="ar">تطبيقات بالذكاء الاصطناعي</span><span class="en">AI-powered applications</span> <svg class="ico play"><use href="#i-play"/></svg></button>
-          </div>
-        </div>
-        <div class="stack-group reveal">
-          <h3><span class="ar">الأدوات</span><span class="en">Tools</span></h3>
-          <div class="chips">
-            <button class="chip" type="button" data-video="videos/git.mp4" data-poster="videos/git.jpg">Git <svg class="ico play"><use href="#i-play"/></svg></button>
-            <button class="chip" type="button" data-video="videos/github.mp4" data-poster="videos/github.jpg">GitHub <svg class="ico play"><use href="#i-play"/></svg></button>
-          </div>
-        </div>
+      <div class="skills">
+      <div class="skill-group reveal">
+        <h3><span class="ar">الباك-إند</span><span class="en">Backend</span></h3>
+        <ul>
+          <li><b>Python</b><span>Every project</span></li>
+          <li><b>Django</b><span>EduMind · Smart Study · OmniReply · DEEPGUARD · CareerPilot · EduDub</span></li>
+          <li><b>Django REST Framework + JWT</b><span>EduMind · DEEPGUARD · Smart Study</span></li>
+          <li><b>Flask</b><span>Nile Care</span></li>
+          <li><b>REST APIs</b><span>EduMind · OmniReply · Smart Study · DEEPGUARD</span></li>
+          <li><b>Multi-tenant + RBAC</b><span>OmniReply · EduMind · Smart Study</span></li>
+          <li><b>SQL: SQLite + PostgreSQL</b><span>Nile Care · Smart Study · OmniReply</span></li>
+        </ul>
+      </div>
+      <div class="skill-group reveal">
+        <h3><span class="ar">تعلّم الآلة</span><span class="en">Machine learning</span></h3>
+        <ul>
+          <li><b>LightGBM</b><span>AqarMind</span></li>
+          <li><b>PyTorch · ResNet18 · Grad-CAM</b><span>Eye Disease Classifier</span></li>
+          <li><b>ViT + wav2vec2 (ONNX)</b><span>DEEPGUARD</span></li>
+          <li><b>Bayesian Knowledge Tracing</b><span>EduMind</span></li>
+          <li><b>SM-2 spaced repetition</b><span>Smart Study · EduMind · EduDub</span></li>
+          <li><b>SHAP + prediction intervals</b><span>AqarMind</span></li>
+        </ul>
+      </div>
+      <div class="skill-group reveal">
+        <h3><span class="ar">البيانات والاسترجاع</span><span class="en">Data and retrieval</span></h3>
+        <ul>
+          <li><b>BM25 retrieval before generation</b><span>TaxMate · OmniReply · Smart Study · Egyptian Law Platform</span></li>
+          <li><b>RAG with source-cited answers</b><span>EduMind · Egyptian Law Platform · TaxMate</span></li>
+          <li><b>PDF, DOCX, PPTX extraction</b><span>EduDub · Smart Study · EduMind</span></li>
+          <li><b>OCR</b><span>TaxMate</span></li>
+          <li><b>Whisper transcription</b><span>EduDub</span></li>
+        </ul>
+      </div>
+      <div class="skill-group reveal">
+        <h3><span class="ar">النشر والتشغيل</span><span class="en">Deployment and running</span></h3>
+        <ul>
+          <li><b>PythonAnywhere</b><span>TaxMate · EduDub · Smart Study · OmniReply · DEEPGUARD · CareerPilot · Nile Care</span></li>
+          <li><b>Railway</b><span>EduMind</span></li>
+          <li><b>Vercel</b><span>Egyptian Law Platform</span></li>
+          <li><b>GitHub Pages</b><span>AqarMind · this site</span></li>
+          <li><b>HF Spaces</b><span>Eye Disease Classifier · AgriVision</span></li>
+          <li><b>Docker Compose · Celery · Redis</b><span>Smart Study · OmniReply · EduMind</span></li>
+          <li><b>Cloudflare Worker</b><span>EduDub</span></li>
+          <li><b>FFmpeg</b><span>EduDub</span></li>
+        </ul>
+      </div>
+      <div class="skill-group reveal">
+        <h3><span class="ar">الأدوات والممارسة</span><span class="en">Tools and practice</span></h3>
+        <ul>
+          <li><b>Git + GitHub</b><span>Every project</span></li>
+          <li><b>sqlmap + OWASP ZAP</b><span>Nile Care</span></li>
+          <li><b>Django tests + pytest</b><span>EduMind · OmniReply · Smart Study</span></li>
+          <li><b>Bilingual AR/EN UI with RTL</b><span>Every project</span></li>
+          <li><b>Chart.js dashboards</b><span>DEEPGUARD</span></li>
+        </ul>
+      </div>
       </div>
     </div>
   </section>
