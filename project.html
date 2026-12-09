@@ -21,7 +21,6 @@
 .pj-cat{font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--acc);font-weight:700}
 .pj-h1{font-size:clamp(2rem,7vw,3.2rem);font-weight:900;line-height:1.1;margin:10px 0 16px;letter-spacing:-.02em}
 html[lang="ar"] .pj-h1{line-height:1.2;letter-spacing:0}
-.pj-lead{color:var(--dim);font-size:clamp(1rem,2.6vw,1.1rem);line-height:1.9;max-width:62ch}
 .pj-sec{margin-top:clamp(30px,6vw,46px)}
 .pj-sec h2{font-size:clamp(1.1rem,3vw,1.35rem);font-weight:800;margin-bottom:12px;display:flex;align-items:center;gap:10px}
 .pj-sec h2::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--acc);flex:none}
@@ -51,7 +50,6 @@ html[lang="ar"] .pj-h1{line-height:1.2;letter-spacing:0}
   <a class="pj-back" href="index.html#work"><span class="ar">رجوع للمشاريع</span><span class="en">Back to projects</span></a>
   <p class="pj-cat" id="cat"></p>
   <h1 class="pj-h1" id="name"></h1>
-  <p class="pj-lead" id="lead"></p>
   <section class="pj-sec"><h2><span class="ar">المشكلة ولمين</span><span class="en">The problem and who it is for</span></h2><p id="prob"></p></section>
   <section class="pj-sec"><h2><span class="ar">مبني بإيه</span><span class="en">What it is built with</span></h2><p id="arch"></p><div class="pj-stack" id="stack"></div></section>
   <section class="pj-sec"><h2><span class="ar">اللي شغال النهارده</span><span class="en">What works today</span></h2><ul id="works"></ul></section>
@@ -442,7 +440,6 @@ function apply(){
   const L = lang === 'ar';
   document.getElementById('cat').textContent = L ? p.cat_ar : p.cat_en;
   document.getElementById('name').textContent = L ? p.name : (p.name_en || p.name);
-  document.getElementById('lead').textContent = L ? p.prob_ar : p.prob_en;
   document.getElementById('prob').textContent = L ? p.prob_ar : p.prob_en;
   document.getElementById('arch').textContent = L ? p.arch_ar : p.arch_en;
   document.getElementById('hard').textContent = L ? p.hard_ar : p.hard_en;
